@@ -19,10 +19,10 @@ Use these probes for levels A and AA. Follow each linked criterion for its full 
 | A-1.3.5 | [AA](https://www.w3.org/TR/WCAG22/#identify-input-purpose) Inspect fields about the user | Supported personal data purposes are machine readable. | Field metadata |
 | A-1.4.1 | [A](https://www.w3.org/TR/WCAG22/#use-of-color) Remove colour | Links, states, errors and series have other cues. | Monochrome view |
 | A-1.4.2 | [A](https://www.w3.org/TR/WCAG22/#audio-control) Wait for automatic audio | Sound longer than 3 s can be paused, stopped or independently quieted. | Duration and control |
-| A-1.4.3 | [AA](https://www.w3.org/TR/WCAG22/#contrast-minimum) Measure text over actual backgrounds | At least 4.5:1 or 3:1 for large text (18 pt or 14 pt bold). Never round up. | Worst colour pairs |
+| A-1.4.3 | [AA](https://www.w3.org/TR/WCAG22/#contrast-minimum) Measure text over actual backgrounds | At least 4.5:1 including placeholders. For large text (at least 24 CSS px or 18⅔ CSS px bold) require 3:1. Never round up. Document exceptions such as inactive controls. | Worst colour pairs |
 | A-1.4.4 | [AA](https://www.w3.org/TR/WCAG22/#resize-text) Resize text through 200% | Content and functions remain usable. | Size and final action |
 | A-1.4.5 | [AA](https://www.w3.org/TR/WCAG22/#images-of-text) Inspect lettering inside images | Use live text where the effect can be reproduced unless exempt. | Text inventory |
-| A-1.4.10 | [AA](https://www.w3.org/TR/WCAG22/#reflow) Reflow at 320 CSS px wide or 256 high for horizontal reading flow | No loss or two-axis page scroll. Isolate essential two-dimensional regions. | Scroll dimensions |
+| A-1.4.10 | [AA](https://www.w3.org/TR/WCAG22/#reflow) For vertical scrolling test at 320 CSS px wide. For horizontal scrolling test at 256 CSS px high. | No lost content or function. No two-axis scroll except within regions that need both dimensions. | Scroll dimensions |
 | A-1.4.11 | [AA](https://www.w3.org/TR/WCAG22/#non-text-contrast) Measure required graphics and control cues against adjacent colours | At least 3:1 for required visual information subject to exceptions. | Adjacent pairs |
 | A-1.4.12 | [AA](https://www.w3.org/TR/WCAG22/#text-spacing) Override all spacing together | No loss with line height 1.5, paragraph gap 2em, letters 0.12em and words 0.16em. | Computed values and view |
 | A-1.4.13 | [AA](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus) Reveal additional content by hover and focus | It can be dismissed, hovered and kept visible as required. | Pointer and key paths |
@@ -34,7 +34,7 @@ Use these probes for levels A and AA. Follow each linked criterion for its full 
 | A-2.1.1 | [A](https://www.w3.org/TR/WCAG22/#keyboard) Unplug the mouse and finish | All functions work by key without precise timing except inherently path-based input. | Key sequence |
 | A-2.1.2 | [A](https://www.w3.org/TR/WCAG22/#no-keyboard-trap) Enter and leave each widget | Keys allow exit. Unusual methods are explained. | Exit keys |
 | A-2.1.4 | [A](https://www.w3.org/TR/WCAG22/#character-key-shortcuts) Type unmodified shortcut characters | Disable, remap or limit each to its focused control. | Shortcut settings |
-| A-2.2.1 | [A](https://www.w3.org/TR/WCAG22/#timing-adjustable) Approach each time limit | Disable, adjust or extend it under the specified timing rules unless exempt. | Warning and extension times |
+| A-2.2.1 | [A](https://www.w3.org/TR/WCAG22/#timing-adjustable) Approach each time limit | Before use, turn off the limit or adjust to at least 10 times the default. Alternatively, get a warning and at least 20 seconds for a simple extension, at least 10 times. Document any exception. | Warning and extension times |
 | A-2.2.2 | [A](https://www.w3.org/TR/WCAG22/#pause-stop-hide) Watch automatic motion and updates beside content | Control motion lasting over 5 s and automatic updates at any interval as required. | Durations and pause |
 | A-2.3.1 | [A](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold) Analyse frames before playback | At most three flashes in any second or verified below both flash thresholds. | Frame analysis |
 | A-2.4.1 | [A](https://www.w3.org/TR/WCAG22/#bypass-blocks) Bypass repeated navigation | A working mechanism reaches main content. | Destination |
@@ -50,7 +50,7 @@ Use these probes for levels A and AA. Follow each linked criterion for its full 
 | A-2.5.3 | [A](https://www.w3.org/TR/WCAG22/#label-in-name) Compare visible and spoken names | The accessible name contains the visible label. | Name pairs |
 | A-2.5.4 | [A](https://www.w3.org/TR/WCAG22/#motion-actuation) Disable motion input | A control replaces device or user movement and accidental activation can be disabled unless exempt. | Settings and control |
 | A-2.5.7 | [AA](https://www.w3.org/TR/WCAG22/#dragging-movements) Replace dragging | A single pointer without dragging completes the action unless exempt. | Click sequence |
-| A-2.5.8 | [AA](https://www.w3.org/TR/WCAG22/#target-size-minimum) Measure active bounds | At least 24 × 24 CSS px or a verified exception. For spacing check centred 24 px diameter circles against other targets and other undersized circles. | Geometry and exception |
+| A-2.5.8 | [AA](https://www.w3.org/TR/WCAG22/#target-size-minimum) Measure active bounds | A 24 × 24 CSS px square fits inside the target or an exception holds. For spacing, centre a 24 px diameter circle on each small target’s bounding box. It must not intersect other targets or other such circles. | Geometry and exception |
 
 ## Understanding
 
@@ -74,5 +74,5 @@ Use these probes for levels A and AA. Follow each linked criterion for its full 
 
 | ID | Test | Pass when | Evidence |
 |---|---|---|---|
-| A-4.1.2 | [A](https://www.w3.org/TR/WCAG22/#name-role-value) Operate custom controls with a reader | Name, role, value, state and changes are exposed and operable as required. | Tree and speech |
+| A-4.1.2 | [A](https://www.w3.org/TR/WCAG22/#name-role-value) Inspect every control with a reader, including built-in controls | Name and role are exposed. A user can operate adjustable values and states. Changes reach assistive tools. | Tree and speech |
 | A-4.1.3 | [AA](https://www.w3.org/TR/WCAG22/#status-messages) Trigger a status update without moving focus | The reader announces the result without requiring focus. | Spoken transcript |

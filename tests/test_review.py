@@ -14,14 +14,15 @@ class ReviewTests(unittest.TestCase):
         self.addCleanup(work.cleanup)
         self.root = Path(work.name)
         self.sheet = self.root / "trial.csv"
-        self.scope = json.loads((ROOT / "examples/scope.json").read_text())
+        self.scope = json.loads((ROOT / "tests/scope.json").read_text())
         self.rows = plan(self.scope, "en")
         prepare(self.rows, self.sheet)
         with self.sheet.open(newline="") as f:
             self.data = list(csv.reader(f))
-        (self.root / "proof.txt").write_text("The field was identified after submission.")
-        for row in self.data[1:]:
-            row[2:6] = ["PASS", "Submit", "Field identified", "proof.txt"]
+        for i, row in enumerate(self.data[1:]):
+            proof = self.root / f"proof-{i}.txt"
+            proof.write_text(f"{row[0]} {row[1]} field identified after submission")
+            row[2:6] = ["PASS", "Submit", "Field identified", proof.name]
 
     def check(self):
         with self.sheet.open("w", newline="") as f:
@@ -77,7 +78,7 @@ class ReviewTests(unittest.TestCase):
     def test_coverage(self):
         en, pl = rules("en"), rules("pl")
         self.assertEqual(list(en), list(pl))
-        self.assertEqual(len(en), 116)
+        self.assertEqual(len(en), 132)
         self.assertEqual(sum(k.startswith("A-") for k in en), 55)
         self.assertEqual(sum(k.startswith("UX-") for k in en), 10)
         for key in en:
@@ -117,10 +118,12 @@ class ReviewTests(unittest.TestCase):
         def result(status):
             for row in self.data[1:]:
                 row[2] = status
+                if status == "N/A":
+                    row[4] = "Reason: input absent"
             self.check()
             proc = subprocess.run(
                 [sys.executable, ROOT / "tools/review.py", "check",
-                 ROOT / "examples/scope.json", self.sheet],
+                 ROOT / "tests/scope.json", self.sheet],
                 capture_output=True, text=True, check=False,
             )
             self.assertIn(status, proc.stdout)
@@ -183,3 +186,63 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "A-1.1.1"):
                 export(self.root / "out")
             self.assertFalse((self.root / "out").exists())
+
+    def test_inspection_excludes_only_participant_checks(self):
+        scope = {"version": "1", "cases": self.scope["cases"]}
+        for lang in ("en", "pl"):
+            full = plan(scope | {"scope": "full"}, lang)
+            inspection = plan(scope | {"scope": "inspection"}, lang)
+            self.assertEqual(len(inspection), 2 * 129)
+            self.assertEqual(set(inspection), {pair for pair in full if not pair[1].startswith("USE-")})
+
+    def test_scope_and_sheet_cannot_lose_matching_case(self):
+        self.scope["cases"].pop()
+        self.rows = plan(self.scope, "en")
+        del self.data[3:]
+        with self.assertRaisesRegex(ValueError, "plan_id"):
+            self.check()
+
+    def test_exclusion_requires_reason_and_a_pass_per_case(self):
+        self.data[1][2] = "N/A"
+        with self.assertRaisesRegex(ValueError, "Reason"):
+            self.check()
+        self.data[1][4] = "Powód: brak pola"
+        self.assertEqual(self.check()["cases_without_pass"], 0)
+        self.data[2][2] = "N/A"
+        self.data[2][4] = "Reason: no input"
+        self.assertEqual(self.check()["cases_without_pass"], 1)
+
+    def test_participant_checks_cannot_be_excluded(self):
+        self.rows = plan(self.scope | {"checks": ["USE-01"]}, "en")
+        pair = next(iter(self.rows))
+        self.data[1:] = [[*pair, "N/A", "Inspect", "Reason: no users", "proof-0.txt", *self.rows[pair]]]
+        with self.assertRaisesRegex(ValueError, "participants"):
+            self.check()
+        self.data[1][2] = "BLOCKED"
+        self.assertEqual(self.check()["BLOCKED"], 1)
+
+    def test_repeated_evidence_requires_review(self):
+        import io
+        from contextlib import redirect_stderr
+
+        self.data[1][5] = self.data[2][5]
+        with redirect_stderr(io.StringIO()) as warnings:
+            self.check()
+        self.assertIn("2 rows share evidence", warnings.getvalue())
+
+    def test_index_matches_source_and_skill_pairs(self):
+        from tools.build_index import ASSETS, catalog
+
+        self.assertEqual((ASSETS / "catalog.js").read_text(encoding="utf-8"), catalog())
+        for file in ROOT.glob("skills/*/SKILL.md"):
+            en, pl = file.read_text().split("## EN\n")[1].split("## PL\n")
+            for pattern in (r"\d+", r"(?:en|pl)/([a-z]+\.md)", r"[A-Z]+-[\d.]+\b"):
+                self.assertEqual(re.findall(pattern, en), re.findall(pattern, pl), file)
+
+    def test_every_export_contains_the_full_reference_library(self):
+        target = self.root / "portable"
+        export(target)
+        for folder in target.iterdir():
+            for page in (ROOT / "docs").glob("*/*.md"):
+                copied = folder / "references" / page.relative_to(ROOT / "docs")
+                self.assertEqual(copied.read_bytes(), page.read_bytes())

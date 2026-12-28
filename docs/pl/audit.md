@@ -26,3 +26,26 @@ Wymagane wyniki obowiązują wszystkie marki. Lokalne systemy mogą dodać prób
 ## Krótki słownik
 
 Fokus wskazuje, gdzie zadziała następny klawisz. Próg układu to szerokość, przy której zmienia się rozmieszczenie elementów. Czytnik ekranu odczytuje informacje z interfejsu. Nazwa dostępna to etykieta, której używa do opisania kontrolki. Widok docelowy to ekran, na którym faktycznie używa się komponentu. Przepływ treści opisuje, jak elementy układają się po zmianie dostępnej przestrzeni.
+
+## Ustal zasady przed liczeniem
+
+- Wymagania zewnętrzne mają własne warunki. A- obejmuje stronę lub oznaczoną adaptację natywną. NAT dotyczy widoków natywnych. Zapisz datę i źródło. Dla każdego zadania przypisz próby do rzeczywistych widoków, ról i stanów. Zapisz powody wyłączeń.
+- Sprawdź każdą obsługiwaną wartość. Łącz warunki, które wpływają na siebie, np. język × szerokość, motyw × stan i rola × działanie. Sprawdź PL przy 320 px CSS, nawet jeśli EN działa. Połącz takie same warunki tylko z dowodem zgodności kodu i danych. Wypisz niesprawdzone połączenia. Suma ocen wybranych fragmentów nadal dotyczy tylko tych fragmentów.
+- W ocenie eksperckiej oddziel 3 próby USE. Jeśli w pełnej ocenie potrzeba ludzi lub odczytu głosowego, brak dowodu oznacza BLOCKED. Nie zgaduj wyniku. Pominięty ekran pozostaje UNTESTED.
+- Brak wymaganego wyniku może zablokować odbiór. Wartość początkowa jest wskazówką do czasu przyjęcia jej przez produkt. Prostokątny panel z okrągłym przyciskiem przechodzi próbę kształtu, jeśli oba elementy odpowiadają rolom i mieści się obrys. Osobno sprawdź wymagania produktu. Złamanie uzgodnionej reguły zgłoś nawet po zaliczeniu wszystkich prób wspólnych.
+
+## Przekaż wynik
+
+Przeznacz jeden wiersz na przypadek i zasadę. Podaj wersję, warunki, czynność, oczekiwanie, obserwację, status, plik dowodowy i dokładne miejsce w pliku. Dodaj skutek, poprawkę i powtórkę. Przy N/A wyjaśnij, jakiego warunku brakuje i jak to sprawdzono. Przy BLOCKED opisz próbę i brakujący dowód. Nie powielaj jednej obserwacji w całej grupie.
+
+Przykład. W PL przy 390 px wyślij pusty formularz klawiaturą. Oczekujesz nazwy pola i zakresu. Pojawia się tylko „Błąd”. Wpisz FAIL przy A-3.3.3. Wskaż komunikat w nagraniu w chwili 00:08. Na zdjęciu nie słychać czytnika. Bez dowodu odczytu wpisz dla tej części BLOCKED.
+
+Łącząc raporty, porównaj wersję, przypadek, warunki i zasadę. Zachowaj powtórzenia razem. Przy sprzecznych wynikach ponów ten sam przypadek. Do tego czasu utrzymaj wadę lub wstrzymaj decyzję. Uwzględnij zasady lokalne, wyłączenia, braki dowodów, liczby według statusu i pozostałe ryzyko. Osoba oceniająca musi otworzyć każdy wskazany materiał i sprawdzić, czy potwierdza obserwację.
+
+## Słowa używane w próbach
+
+- Piksel CSS to jednostka na stronie. Wielkość rem zależy od podstawowego rozmiaru pisma strony, em od bieżącego rozmiaru, a ch od szerokości cyfry zero.
+- Punkty (pt) i jednostki zależne od gęstości (dp) opisują układy na różnych urządzeniach. Jednostki sp reagują na ustawienia tekstu. Glif to widoczny kształt znaku. Linia bazowa to linia, na której stoją litery.
+- Token to nazwa wspólnej wartości. Alias nadaje jej nazwę do konkretnego zadania. Odsunięcie to odległość od zewnętrznej do wewnętrznej krawędzi.
+- Kontrast porównuje jasność. Przy 1:1 obie jasności są równe. Im wyższy wynik, tym większa różnica. Mierz efekt po nałożeniu wszystkich warstw.
+- Okno modalne wymaga zamknięcia przed powrotem do reszty ekranu. Drzewo dostępności to lista kontrolek i powiązań dla narzędzi wspomagających. Powiązanie w kodzie pozwala ustalić, która etykieta należy do pola. Emulacja naśladuje działanie innego urządzenia.

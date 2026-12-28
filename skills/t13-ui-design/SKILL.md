@@ -1,26 +1,34 @@
 ---
 name: t13-ui-design
-description: "Design a new interface or revise a task. Zaprojektuj interfejs lub zmień przebieg zadania."
+description: "Design a first screen, task or redesign around a user outcome. Zaprojektuj pierwszy ekran, zadanie lub zmianę interfejsu wokół celu użytkownika."
 ---
 
 # T13 UI Standard
 
 ## EN
 
-Design a new interface or revise a task. Use the task language. Read the review procedure first, then the linked checklists. Confirm the local profile and scope before testing.
+Design a first screen, task or redesign around a user outcome.
 
-[Review procedure](../../docs/en/audit.md) · [Accessibility](../../docs/en/accessibility.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md)
+1. Name the person, the decision and the result they should find on return. List the necessary information in the order they need it.
+2. Sketch the smallest supported view first. Show the common path and hide rare choices behind a clear label. Keep cost, risks and changed settings visible. Put a correctable error beside its field. Reserve interruptions for decisions that cannot wait.
+3. Draw entry, empty, pending, failure, correction, success and return. For each state name the available action, focus destination and retained data. Try long labels, keyboard and touch.
+4. Choose a product profile. Assign type, colour, gaps, grid and corners to named roles. Map base values to roles and add a component alias only for independent changes. Adapt to wide and native views using the platform checklist.
+5. Deliver annotated states, rejected alternatives with reasons and rule IDs with measurable outcomes. Leave live behaviour UNTESTED until observed. Stop at design unless asked to build.
 
-Sketch entry, mistake, recovery and return. Fit long labels on the smallest supported view. Show one choice that prevents an error. Deliver annotated states, token roles, alternatives and acceptance checks. Stop at design unless asked to build.
+Apply UX-08 to the entire surface, including navigation. Hide captions above titles, repeated instructions and decorative marks. If nothing useful disappears, omit them. Align repeated edges and gaps across neighbouring views.
 
-Starting from a blank page? Write one sentence about the person, the decision and the outcome. Draw the smallest usable version and one mistake. List the checks that need a live prototype as UNTESTED. Do not invent runtime evidence.
+[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
 
 ## PL
 
-Zaprojektuj interfejs lub zmień przebieg zadania. Użyj języka zadania. Przeczytaj najpierw procedurę oceny, potem podane listy kontrolne. Przed próbami ustal profil i zakres.
+Zaprojektuj pierwszy ekran, zadanie lub zmianę interfejsu wokół celu użytkownika.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Dostępność](../../docs/pl/accessibility.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md)
+1. Określ osobę, decyzję i wynik, który ma znaleźć po powrocie. Uporządkuj potrzebne informacje według kolejności użycia.
+2. Naszkicuj najpierw najmniejszy obsługiwany widok. Pokaż główną drogę, rzadsze opcje schowaj pod jasnym podpisem. Zachowaj widoczne koszty, ryzyko i zmienione ustawienia. Błąd możliwy do poprawy pokaż przy polu. Przerywaj pracę tylko dla pilnej decyzji.
+3. Narysuj wejście, brak danych, oczekiwanie, błąd, poprawę, sukces i powrót. W każdym stanie wskaż działanie, miejsce fokusu i zachowane dane. Sprawdź długie etykiety, klawiaturę i dotyk.
+4. Wybierz profil produktu. Nazwij role tekstu, koloru, odstępów, siatki i narożników. Powiąż wartości bazowe z rolami. Dodaj alias komponentu tylko dla niezależnych zmian. Dostosuj projekt do szerokich i natywnych widoków z listą dla platformy.
+5. Przekaż opisane stany, powody odrzucenia innych rozwiązań i identyfikatory zasad z mierzalnymi wynikami. Oznacz niesprawdzone działanie jako UNTESTED. Bez zlecenia wdrożenia zakończ na projekcie.
 
-Naszkicuj wejście, pomyłkę, naprawę i powrót. Zmieść długie etykiety w najmniejszym widoku. Pokaż decyzję zapobiegającą błędowi. Oddaj opisane stany, role tokenów, warianty i próby odbioru. Zakończ na projekcie, jeśli nie zlecono budowy.
+Zastosuj UX-08 do całego widoku, także nawigacji. Zasłoń nadtytuły, powtórzone instrukcje i ozdobniki. Jeśli nie znika nic potrzebnego, pomiń je. Wyrównaj powtarzalne krawędzie i odstępy na sąsiednich ekranach.
 
-Zaczynasz od pustej strony? Opisz jednym zdaniem osobę, decyzję i wynik. Narysuj najprostszy użyteczny wariant i jedną pomyłkę. Próby wymagające działającego prototypu oznacz jako UNTESTED. Nie wymyślaj wyników.
+[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)

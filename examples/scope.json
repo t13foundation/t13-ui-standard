@@ -1,9 +1,0 @@
-{
-  "version": "0.1",
-  "scope": "focused",
-  "checks": ["A-3.3.3", "A-3.3.1"],
-  "cases": [
-    {"id": "form-01", "task": "Validate an empty field", "setup": "EN, 390 × 844, keyboard, light, editor, fault off"},
-    {"id": "form-02", "task": "Sprawdź puste pole", "setup": "PL, 1440 × 900, klawiatura, jasny motyw, edycja, błąd wyłączony"}
-  ]
-}

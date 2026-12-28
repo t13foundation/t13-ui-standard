@@ -19,10 +19,10 @@ Próby obejmują poziomy A i AA. W odnośnikach sprawdź pełne warunki, definic
 | A-1.3.5 | [AA](https://www.w3.org/TR/WCAG22/#identify-input-purpose) Sprawdź pola danych użytkownika | Oprogramowanie rozpoznaje cel obsługiwanych pól. | Metadane pól |
 | A-1.4.1 | [A](https://www.w3.org/TR/WCAG22/#use-of-color) Usuń kolory | Odnośniki, stany, błędy i serie da się rozróżnić inaczej. | Widok bez barw |
 | A-1.4.2 | [A](https://www.w3.org/TR/WCAG22/#audio-control) Poczekaj na automatyczny dźwięk | Po przekroczeniu 3 s można go zatrzymać, wstrzymać lub niezależnie ściszyć. | Czas i kontrolka |
-| A-1.4.3 | [AA](https://www.w3.org/TR/WCAG22/#contrast-minimum) Zmierz tekst na faktycznym tle | Co najmniej 4,5:1 lub 3:1 dla dużego tekstu (18 pt lub 14 pt pogrubione). Bez zaokrąglania w górę. | Najsłabsze pary kolorów |
+| A-1.4.3 | [AA](https://www.w3.org/TR/WCAG22/#contrast-minimum) Zmierz tekst na faktycznym tle | Wymagaj co najmniej 4,5:1 także dla podpowiedzi w polu. Dla dużego tekstu (co najmniej 24 px CSS lub 18⅔ px CSS przy pogrubieniu) wymagaj 3:1. Bez zaokrąglania w górę. Udokumentuj wyjątki, np. nieaktywne kontrolki. | Najsłabsze pary kolorów |
 | A-1.4.4 | [AA](https://www.w3.org/TR/WCAG22/#resize-text) Powiększ tekst do 200% | Treść i funkcje są dostępne. | Rozmiar i ostatnia czynność |
 | A-1.4.5 | [AA](https://www.w3.org/TR/WCAG22/#images-of-text) Sprawdź napisy na obrazach | Przy odtwarzalnym efekcie użyto zwykłego tekstu, o ile nie ma wyjątku. | Lista napisów |
-| A-1.4.10 | [AA](https://www.w3.org/TR/WCAG22/#reflow) Sprawdź układ przy szerokości 320 px CSS lub wysokości 256 px CSS dla poziomego przewijania | Brak strat i przewijania strony w dwóch osiach. Wyodrębnij konieczne obszary dwuwymiarowe. | Wymiary przewijania |
+| A-1.4.10 | [AA](https://www.w3.org/TR/WCAG22/#reflow) Przy przewijaniu w pionie ustaw szerokość 320 px CSS. Przy przewijaniu w poziomie ustaw wysokość 256 px CSS. | Zachowaj treść i funkcje. Przewijanie w dwóch osiach ogranicz do obszarów, które tego wymagają. | Wymiary przewijania |
 | A-1.4.11 | [AA](https://www.w3.org/TR/WCAG22/#non-text-contrast) Zmierz niezbędne grafiki i oznaczenia kontrolek względem sąsiednich barw | Co najmniej 3:1 dla wymaganej informacji z uwzględnieniem wyjątków. | Pary sąsiednich barw |
 | A-1.4.12 | [AA](https://www.w3.org/TR/WCAG22/#text-spacing) Zmień wszystkie odstępy razem | Brak strat przy interlinii 1,5 i odstępach równych 2 em po akapicie, 0,12 em między literami oraz 0,16 em między słowami. | Wartości i widok |
 | A-1.4.13 | [AA](https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus) Pokaż dodatkową treść wskaźnikiem i fokusem | Zgodnie z kryterium można ją zamknąć, wskazać i utrzymać na ekranie. | Drogi wskaźnika i klawiszy |
@@ -34,7 +34,7 @@ Próby obejmują poziomy A i AA. W odnośnikach sprawdź pełne warunki, definic
 | A-2.1.1 | [A](https://www.w3.org/TR/WCAG22/#keyboard) Odłącz mysz i dokończ | Wszystkie funkcje działają klawiszami bez precyzyjnego rytmu poza wejściem zależnym od toru ruchu. | Klawisze |
 | A-2.1.2 | [A](https://www.w3.org/TR/WCAG22/#no-keyboard-trap) Wejdź do każdej kontrolki i wyjdź | Można wyjść klawiszami. Nietypowy sposób jest opisany. | Klawisze wyjścia |
 | A-2.1.4 | [A](https://www.w3.org/TR/WCAG22/#character-key-shortcuts) Wpisz znaki skrótów bez modyfikatorów | Skrót można wyłączyć, zmienić lub działa tylko w aktywnej kontrolce. | Ustawienia skrótów |
-| A-2.2.1 | [A](https://www.w3.org/TR/WCAG22/#timing-adjustable) Zbliż się do każdego limitu czasu | Można wyłączyć, zmienić lub przedłużyć limit zgodnie z regułami czasu, chyba że zachodzi wyjątek. | Czasy ostrzeżenia i przedłużenia |
+| A-2.2.1 | [A](https://www.w3.org/TR/WCAG22/#timing-adjustable) Zbliż się do każdego limitu czasu | Przed użyciem można wyłączyć limit lub wydłużyć go co najmniej 10 razy względem wartości domyślnej. Inna możliwość to ostrzeżenie i co najmniej 20 sekund na prostą czynność przedłużenia, dostępną co najmniej 10 razy. Udokumentuj każdy wyjątek. | Czasy ostrzeżenia i przedłużenia |
 | A-2.2.2 | [A](https://www.w3.org/TR/WCAG22/#pause-stop-hide) Obserwuj ruch i aktualizacje obok treści | Można kontrolować ruch dłuższy niż 5 s oraz aktualizacje o dowolnym odstępie zgodnie z kryterium. | Czas i pauza |
 | A-2.3.1 | [A](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold) Zbadaj klatki przed odtworzeniem | Najwyżej trzy błyski w dowolnej sekundzie lub potwierdzone spełnienie obu progów. | Analiza klatek |
 | A-2.4.1 | [A](https://www.w3.org/TR/WCAG22/#bypass-blocks) Pomiń powtarzalną nawigację | Działający mechanizm prowadzi do głównej treści. | Cel |
@@ -50,7 +50,7 @@ Próby obejmują poziomy A i AA. W odnośnikach sprawdź pełne warunki, definic
 | A-2.5.3 | [A](https://www.w3.org/TR/WCAG22/#label-in-name) Porównaj nazwy widoczne i odczytywane | Nazwa dostępna zawiera widoczną etykietę. | Pary nazw |
 | A-2.5.4 | [A](https://www.w3.org/TR/WCAG22/#motion-actuation) Wyłącz wykrywanie ruchu | Kontrolka zastępuje ruch urządzenia lub osoby i można wyłączyć przypadkowe uruchomienie poza wyjątkami. | Ustawienia i kontrolka |
 | A-2.5.7 | [AA](https://www.w3.org/TR/WCAG22/#dragging-movements) Zastąp przeciąganie | Jeden wskaźnik bez przeciągania wystarcza poza wyjątkami. | Kliknięcia |
-| A-2.5.8 | [AA](https://www.w3.org/TR/WCAG22/#target-size-minimum) Zmierz aktywne granice | Minimum 24 × 24 px CSS lub potwierdzony wyjątek. Dla odstępów sprawdź koła o średnicy 24 px na środkach małych celów względem innych celów i takich kół. | Geometria i wyjątek |
+| A-2.5.8 | [AA](https://www.w3.org/TR/WCAG22/#target-size-minimum) Zmierz aktywne granice | W celu mieści się kwadrat 24 × 24 px CSS lub zachodzi wyjątek. Dla wyjątku odstępów wyznacz koło o średnicy 24 px na środku prostokąta otaczającego każdy mały cel. Koło nie przecina innych celów ani takich kół. | Geometria i wyjątek |
 
 ## Zrozumiałość
 
@@ -74,5 +74,5 @@ Próby obejmują poziomy A i AA. W odnośnikach sprawdź pełne warunki, definic
 
 | ID | Próba | Warunek zaliczenia | Dowód |
 |---|---|---|---|
-| A-4.1.2 | [A](https://www.w3.org/TR/WCAG22/#name-role-value) Obsłuż własne kontrolki z czytnikiem | Nazwa, rola, wartość, stan i zmiany są dostępne i obsługiwane zgodnie z wymaganiami. | Drzewo i odczyt |
+| A-4.1.2 | [A](https://www.w3.org/TR/WCAG22/#name-role-value) Sprawdź czytnikiem każdą kontrolkę, także wbudowaną | Czytnik zna nazwę i rolę. Użytkownik może zmieniać dostępne wartości i stany. Zmiany docierają do narzędzi wspomagających. | Drzewo i odczyt |
 | A-4.1.3 | [AA](https://www.w3.org/TR/WCAG22/#status-messages) Wywołaj zmianę stanu bez zmiany fokusu | Czytnik ogłasza wynik bez przenoszenia fokusu. | Zapis odczytu |

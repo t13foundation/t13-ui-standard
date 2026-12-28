@@ -1,52 +1,47 @@
-# Pierwsza ocena
+# Oceń własny interfejs
 
-Otwórz z dysku [przykłady](../../examples/index.html#pl). Wybierz zakładkę **Formularz**. Pozostaw opcję **Dodaj błąd** wyłączoną.
+Wybierz zadanie, które da się zakończyć. Zapisz stan początkowy, oczekiwany wynik i sposób jego sprawdzenia. Przy wymaganym adresie zacznij od pustego pola. Sprawdź, czy błąd wskazuje pole i podpowiada poprawkę. Podaj prawidłową wartość. Wróć i sprawdź zapisany wynik.
 
-1. Naciskaj Tab, aż trafisz do pola **Liczba miejsc (1–4)**. Zostaw je puste i naciśnij Enter. Czy komunikat podaje nazwę pola i dozwolony zakres?
-2. Wpisz 2, wybierz **Sprawdź**, a potem **Zmień**. Upewnij się, że w polu nadal jest 2.
-3. Wybierz ponownie **Sprawdź**, a potem **Zarezerwuj**. Sprawdź liczbę miejsc na ekranie potwierdzenia.
-4. Włącz opcję **Dodaj błąd**. Wróć do pustego pola klawiszami Shift+Tab i naciśnij Enter. Samo słowo „Błąd” nie mówi, które pole poprawić ani jak to zrobić.
+## Bez narzędzia
 
-## Przygotuj arkusz
+Otwórz [procedurę oceny](audit.md). Przenieś właściwe zasady do arkusza. Dla każdej kombinacji zapisz przypadek, zasadę, kroki, oczekiwanie, obserwację, status i dowód. Obok arkusza zapisz lokalne wymagania i wyłączenia. Uwzględnij je w decyzji.
 
-Aby sprawdzić dołączony zakres, uruchom oba polecenia w katalogu głównym repozytorium. Wybierz nową ścieżkę arkusza. W obu poleceniach wybierz ten sam język.
+## Z repozytorium
 
-```sh
-python3 tools/review.py plan examples/scope.json ../trial.csv --lang pl
-python3 tools/review.py check examples/scope.json ../trial.csv --lang pl
+W repozytorium znajdziesz opcjonalne narzędzie do sprawdzania arkusza. Utwórz prywatny folder obok repozytorium. Zapisz poniższy tekst jako `../review/scope.json` i zastąp wersję, cel i warunki własnymi. Zachowaj zatwierdzoną kopię bez zmian.
+
+```json
+{
+  "scope": "focused",
+  "version": "1.0.0",
+  "checks": ["A-3.3.1", "A-3.3.3"],
+  "cases": [
+    {"id": "form-01", "task": "Popraw brak adresu", "setup": "PL, strona, 390 × 844, klawiatura, jasny motyw, edycja, puste pole"}
+  ]
+}
 ```
 
-Pierwsze sprawdzenie powinno wykazać 4 UNTESTED. Wykonaj próbę z każdego wiersza i uzupełnij tylko cztery komórki.
+Nadaj osobny identyfikator każdej kombinacji zadania, danych, roli, urządzenia, szerokości, wysokości, sposobu obsługi, języka, motywu i środowiska. Porównaj listę z rzeczywistymi ekranami.
 
-- W `status` wpisz [wynik](audit.md). PASS wymaga dowodu.
-- W `steps` wypisz wykonane kroki.
-- W `observation` opisz, co się stało.
-- W `evidence` podaj ścieżkę do pliku, który pozwala sprawdzić wynik.
+- `focused` obejmuje wypisane zasady.
+- `inspection` planuje 129 prób na przypadek bez 3 miar wymagających uczestników.
+- `full` planuje wszystkie 132 próby na przypadek. W obu szerszych zakresach usuń `checks`.
 
-Użyj przecinka jako separatora, kodowania UTF-8 i komórek tekstowych. Pomiń dane prywatne. Podaj ścieżkę do dowodu względem arkusza, np. `proof/01.txt`. Plik tekstowy może wskazywać kilka zrzutów. Uwzględnij czas, środowisko, pomiary i konkretny krok. Przy blokadzie opisz podjęte kroki i przeszkodę. N/A wymaga uzasadnienia i dowodu.
-
-Uruchom ponownie `check`. Kod 0 oznacza rozliczenie zadeklarowanych wierszy z przynajmniej jednym PASS i udokumentowanymi wyłączeniami. Kod 1 oznacza niepełną ocenę lub wadę. Kod 2 oznacza niepoprawne dane, zmienione kolumny, duplikaty lub brak plików. Narzędzie sprawdza obecność i rozmiar pliku. Samodzielnie oceń jego treść. Zrzut ekranu nie potwierdzi odczytu głosowego, trwałości zapisu ani obsługi klawiaturą.
-
-## Oceń swój produkt
-
-Skopiuj [przykładowy zakres](../../examples/scope.json) do prywatnego katalogu. W **obu poleceniach** zastąp `examples/scope.json` ścieżką do swojej kopii. W trakcie oceny zachowaj ustaloną kopię bez zmian. Dla innych warunków przygotuj osobny zakres i arkusz.
-
-- W polu `version` podaj wersję produktu. Wpisz `focused` w polu `scope`, aby sprawdzić zasady z listy `checks`. Aby sprawdzić wszystkie 116 zasad dla każdego przypadku, wpisz `full` i usuń `checks`.
-- Każdą kombinację opisz osobno w `cases`. Użyj dokładnie trzech pól. W `id` wpisz unikalną nazwę, w `task` zadanie i oczekiwany wynik, a w `setup` warunki próby. Podaj tam widok początkowy, dane, rolę, język, motyw, sposób obsługi, urządzenie, szerokość, wysokość, środowisko i ustawienie błędu. Narzędzie odrzuci dodatkowe pola i powtórzone klucze.
-- Porównaj listę z ekranami produktu i uzasadnij wyłączenia. Narzędzie samo nie znajdzie brakującego ekranu. Sprawdzenie wszystkich zasad na jednym ekranie nadal obejmuje tylko ten ekran.
-- Przechowuj zakres, wynik i dowody oddzielnie. Arkusz i definicja zakresu nie mogą służyć jako własny dowód. Narzędzie sprawdza obecność i rozmiar pliku. Oceń samodzielnie, czy jego treść potwierdza wynik.
-
-## Sprawdź same testy
+W katalogu repozytorium uruchom pierwsze polecenie tylko raz. Drugie sprawdza arkusz.
 
 ```sh
-python3 -m unittest discover -s tests -v
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 tools/review.py plan ../review/scope.json ../review/report.csv --lang pl
+python3 tools/review.py check ../review/scope.json ../review/report.csv --lang pl
 ```
 
-Otwórz [lokalną stronę testową](http://127.0.0.1:8000/tests/examples.html). Oczekuj 40 zaliczonych kombinacji. Plus oznacza zwykły tryb. Minus oznacza konieczność wykrycia celowej wady. Testy porównują sumę wierszy, opis błędu, stan formularza i kontrast akapitu na białym tle. Sprawdzają też szerokość strony i krótki nagłówek tabeli. Zatrzymaj serwer klawiszami Ctrl+C.
+Początkowy arkusz ma 2 wiersze UNTESTED. Zaimportuj go jako tekst UTF-8 z przecinkiem jako separatorem. Zmień tylko `status` (wynik), `steps` (kroki), `observation` (obserwację) i `evidence` (dowód). Podaj ścieżkę względną wewnątrz folderu oceny, np. `proof/error.txt`. Dla N/A zacznij obserwację od `Powód: ` i opisz, którego warunku brakuje. Dla BLOCKED zapisz próbę i przeszkodę. Ponownie uruchom check.
 
-Powtórz przykłady klawiaturą i dotykiem. Powiększ tekst i odstępy. Sprawdź fokus po powrocie. Posłuchaj błędu z czytnikiem ekranu. Skrypt wywołujący kontrolkę bezpośrednio nie potwierdza, że można do niej dotrzeć.
+Kod 0 oznacza, że każdy przypadek ma PASS, a pozostałe wiersze zawierają PASS lub udokumentowane N/A. Kod 1 oznacza lukę, wadę lub przypadek bez PASS. Kod 2 oznacza błędne dane. Identyfikator planu wykrywa zmianę zakresu. Nie potwierdzi kompletności pierwotnej listy. Osobiście sprawdź wspólne dowody, wyłączenia i zasady produktu. Samo istnienie pliku niczego nie dowodzi.
 
-## Zmierz kontrolkę
+## Zmierz odstęp
 
-Otwórz lokalny przykład i wybierz zakładkę **Formularz**. W konsoli narzędzi dla programistów użyj [funkcji pomiarowej](../../tools/measure.js). Po ostatnim nawiasie dopisz w tym samym wyrażeniu `(document.querySelector("#seats"))`. Zaczekaj na wynik. Porównaj pole i przycisk poniżej. Cztery wartości w `box` to położenie lewej i górnej krawędzi, szerokość oraz wysokość w pikselach CSS. Aby zmierzyć odstęp pionowy, od pozycji górnej krawędzi drugiego elementu odejmij pozycję górnej krawędzi i wysokość pierwszego. Obejrzyj też wynik na ekranie. Przy pomiarze kontrastu na przezroczystym tle uwzględnij warstwy pod spodem.
+Na lokalnej stronie testowej otwórz konsolę przeglądarki, zaznacz pole w inspektorze elementów i uruchom poniższy kod. Powtórz dla kolejnego pola. Odejmij dolną krawędź pierwszego od górnej krawędzi drugiego. Jeśli pierwsze kończy się na 80, a drugie zaczyna na 96, odstęp wynosi 16 px CSS.
+
+```js
+$0.getBoundingClientRect()
+```

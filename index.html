@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T13 UI Standard</title>
+  <link rel="stylesheet" href="docs/assets/guide.css">
+  <script defer src="docs/assets/catalog.js"></script>
+  <script defer src="docs/assets/guide.js"></script>
+</head>
+<body>
+  <a id="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="frame bar">
+      <a id="brand" href="#en/map"><b>T13</b> UI Standard</a>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="query" type="search" autocomplete="off" aria-label="Search">
+      </div>
+      <div class="languages"><a id="pl" lang="pl" href="#pl/map">PL</a><span aria-hidden="true">|</span><a id="en" lang="en" href="#en/map">EN</a></div>
+      <button id="menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+    </div>
+  </header>
+  <div class="frame layout">
+    <nav id="navigation"></nav>
+    <main id="content" tabindex="-1">
+      <noscript>Enable JavaScript to read the index. You can also read <a href="README.pl.md">PL</a> | <a href="README.md">EN</a>.</noscript>
+    </main>
+  </div>
+  <div id="status" role="status" class="sr"></div>
+</body>
+</html>

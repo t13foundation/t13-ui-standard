@@ -23,7 +23,7 @@ Przykładowe zadanie to rezerwacja jednego miejsca. Na początku osoba zna dzie�
 | COPY-01 | Odczytaj etykiety bez otoczenia. | Jeden obiekt ma jedną nazwę. Zamiast ogólnego potwierdzenia podaj czynność i obiekt, np. „Odwołaj rezerwację”. | Oryginał, poprawka i skutek. |
 | COPY-02 | Odczytaj błąd na głos i wykonaj polecenie. | Wiadomo, co się stało, co zostało i jak kontynuować. Brak obwiniania i niejasnych kodów. | Komunikat i kolejny wynik. |
 | COPY-03 | Porównaj oba języki na granicach dopuszczalnych wartości oraz o krok za nimi. Sprawdź odmianę dla 0, 1, 2, 5, 12 i 22 elementów, jeśli to możliwe. | Sens, ton, odmiana, separatory, jednostki, daty i strefy czasowe pasują do języka. Nie ma obcych wstawek. | Pary tekstów i zapisane wartości. |
-| COPY-04 | Oceń podziały wierszy, interpunkcję i nagłówki przy każdej szerokości. | Łącz krótkie słowa z frazą zgodnie z językiem. W polskiej prozie unikaj samotnych nagłówków, jednoliterowych wyrazów na końcu wiersza i rozdzielania liczb od jednostek. Dopilnuj, by tekst się mieścił. | Wąskie i szerokie akapity. |
+| COPY-04 | Oceń podziały wierszy, interpunkcję i nagłówki przy każdej szerokości. | Łącz krótkie słowa z frazą zgodnie z językiem. Trzymaj nagłówki z treścią, a liczby z jednostkami. W polskiej prozie unikaj jednoliterowych wyrazów na końcu wiersza. Dopilnuj, by tekst się mieścił. | Wąskie i szerokie akapity. |
 
 ## Spójność systemu
 
@@ -32,3 +32,10 @@ Przykładowe zadanie to rezerwacja jednego miejsca. Na początku osoba zna dzie�
 | SYS-01 | Prześledź ten sam element w używanych widokach. | Jedna definicja steruje równoważnym zachowaniem. Inna rola ma uzasadnienie. Lokalna kopia nie ukrywa innego działania. | Definicja, miejsca użycia i warianty. |
 | SYS-02 | Prześledź kolor, odstęp i rolę tekstu w każdym motywie. | Wartości bazowe zasilają nazwane role. Dodaj osobną nazwę dla komponentu, gdy wymaga niezależnej zmiany. Wynik odpowiada roli. | Źródło, łańcuch nazw i pomiary. |
 | SYS-03 | Porównaj wspólną zmianę z poprzednią wersją. Przy pierwszej wersji uzasadnij N/A i zachowaj punkt odniesienia. | Zmiana dociera do każdego przewidzianego miejsca. Pozostałe role zachowują działanie. Sprawdź ekran i samą kontrolkę. | Lista miejsc i pary wyników. |
+
+## Wybory i wspólne wartości
+
+| ID | Próba | Warunek zaliczenia | Dowód |
+|---|---|---|---|
+| FLOW-10 | Policz decyzje przed pierwszym użytecznym wynikiem. Ukryj opcje zaawansowane, potem zmień jedną, zwiń sekcję i wyślij formularz z błędem w środku. | Podstawowe zadanie działa z bezpiecznymi ustawieniami. Każda wymagana decyzja ma powód. Widać koszty, aktywne filtry i błędy. Po rozwinięciu wybory pozostają. | Lista decyzji, wynik domyślny i droga poprawy. |
+| SYS-04 | Zmień motyw i gęstość na rzeczywistym ekranie. Znajdź źródła pisma, odstępów, siatki, promieni, ikon i fokusu. | Te same role korzystają z uzgodnionych wartości. Wyjątki mają powód i właściciela. Nie ma brakujących odwołań, pętli ani błędnych jednostek. | Przykładowy ciąg odwołań, wartości i wyjątki. |

@@ -1,37 +1,63 @@
 # T13 UI Standard
 
-[English](README.md) · PL
+[![Licencja MITNC-1.1](docs/assets/license-pl.svg)](LICENSE)
 
-Dwujęzyczne zasady projektowania interfejsów, instrukcje dla agentów i praktyczne testy użyteczności, dostępności oraz spójności wizualnej.
+**PL** | [EN](README.md)
 
-**Sprawdź w dwie minuty.** Otwórz lokalnie [przykłady](examples/index.html#pl). Wybierz zakładkę **Tabela**, pokaż otwarte zadania i dodaj koszty. Zaznacz **Dodaj błąd**, ponownie wybierz otwarte zadania i porównaj. Obie wersje wyglądają wiarygodnie. Tylko jedna podaje właściwą sumę.
+Dziewięć skilli i 132 próby do projektowania, wdrażania i oceny interfejsów. Zachowaj styl swojego produktu. Za pomocą wspólnych pytań sprawdzisz, czy użytkownicy mogą wykonać zadanie.
 
-## Od czego zacząć
+**[Pobierz skille](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-skills-1.0.0.zip)** · [Przewodnik offline](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-standard-1.0.0.html) · [Listy kontrolne (CSV, ZIP)](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-checklists-1.0.0.zip)
 
-1. **Projektujesz zadanie?** Zacznij od [T13 UI Principles](docs/pl/principles.md). Wybierz [profil](docs/pl/foundations.md) odpowiedni do pracy użytkownika. Zachowaj styl produktu.
-2. **Budujesz widoki?** Wybierz [komponenty](docs/pl/components.md), a potem połącz je w [pełne zadania](docs/pl/patterns.md). Uwzględnij błędy i powrót. Na bieżąco sprawdzaj [dostępność stron](docs/pl/accessibility.md).
-3. **Oceniasz wynik?** Przejdź przez [procedurę oceny](docs/pl/audit.md). Przed testem zapisz zakres. W [instrukcji](docs/pl/guide.md) znajdziesz sposób przygotowania arkusza, dołączenia dowodów i sprawdzenia braków.
+## Instalacja
 
-W obu językach 116 prób ma te same identyfikatory. Produkt może dodać wymagania marki i platformy. Zachowaj wspólne kryteria wyniku, nawet jeśli zmienią się typografia, kolory lub odstępy.
+1. Rozpakuj archiwum ze skillami. Skopiuj wybrane foldery do katalogu skilli agenta. Zachowaj ich pełną zawartość, w tym materiały, ewentualne skrypty i licencję.
+2. Otwórz nową rozmowę i użyj dokładnej nazwy skilla. Każdy wyeksportowany folder działa samodzielnie.
+3. Otwórz pobrany przewodnik lub plik [index.html](index.html) w lokalnej kopii repozytorium. Możesz wyszukać temat lub numer zasady, porównać wymiary i sprawdzić, z jakich list korzysta dany skill.
 
-## Instrukcje dla agentów
-
-W katalogu głównym repozytorium uruchom polecenie z użyciem `python3` w wersji 3.10 lub nowszej. Wystarczą wbudowane moduły.
+Aby przygotować przenośne foldery z repozytorium, użyj `python3` w wersji 3.10 lub nowszej. Wybierz nowy folder docelowy. Pliki źródłowe korzystają ze wspólnej dokumentacji, dlatego zainstaluj wyeksportowane kopie.
 
 ```sh
 python3 tools/review.py export ../t13-ui-skills
 ```
 
-Wybierz nowy katalog docelowy. Skopiuj **cały wyeksportowany folder** wybranej instrukcji do katalogu skilli obsługiwanego przez agenta. Zachowaj materiały i licencję. Każdy folder działa samodzielnie. Źródła w repozytorium korzystają ze wspólnych dokumentów. Opcjonalne narzędzie do raportów pozostaje w repozytorium.
+## Wybierz skill
 
-- [Projektowanie](skills/t13-ui-design/SKILL.md) · [Wdrożenie](skills/t13-ui-implementation/SKILL.md) · [Pełna ocena](skills/t13-ui-qa/SKILL.md)
-- [Jakość wizualna](skills/t13-ui-visual-qa/SKILL.md) · [Użyteczność](skills/t13-ui-usability-qa/SKILL.md) · [Dostępność](skills/t13-ui-accessibility-qa/SKILL.md)
-- [Układ na różnych ekranach](skills/t13-ui-responsive-qa/SKILL.md) · [Treść](skills/t13-ui-content-qa/SKILL.md) · [System projektowy](skills/t13-ui-system-qa/SKILL.md)
+- [t13-ui-design](skills/t13-ui-design/SKILL.md) pomaga zaplanować zadanie, stany i role wizualne.
+- [t13-ui-implementation](skills/t13-ui-implementation/SKILL.md) wdraża uzgodniony projekt i sprawdza jego działanie.
+- [t13-ui-qa](skills/t13-ui-qa/SKILL.md) planuje ocenę i łączy wyniki. Do węższego zadania wybierz specjalizację.
+  - [Jakość wizualna](skills/t13-ui-visual-qa/SKILL.md)
+  - [Użyteczność](skills/t13-ui-usability-qa/SKILL.md)
+  - [Dostępność](skills/t13-ui-accessibility-qa/SKILL.md)
+  - [Responsywność](skills/t13-ui-responsive-qa/SKILL.md)
+  - [Treść i język](skills/t13-ui-content-qa/SKILL.md)
+  - [Spójność systemu](skills/t13-ui-system-qa/SKILL.md)
 
-> Użyj `t13-ui-qa` do oceny przykładowego formularza rezerwacji. Sprawdź puste pole oraz wartości 5 i 2 w obu językach. Porównaj oba ustawienia błędu przy obsłudze klawiaturą. Ogranicz ocenę do A-3.3.1 i A-3.3.3. Podaj kroki, obserwacje i liczby. Pozostaw pliki bez zmian.
+> Użyj t13-ui-qa do oceny zapisu adresu w mojej aplikacji. Sprawdź puste pole, popraw je i ponownie otwórz zapisany wpis. Podaj kroki, obserwacje i dowody dla każdej próby. Pozostaw aplikację bez zmian.
 
-## Zmiany i licencja
+## Skorzystaj z list kontrolnych
 
-Do zmiany dołącz przykład poprawny i wadliwy. Zaktualizuj oba języki, zachowaj identyfikatory zasad i uruchom [testy](docs/pl/guide.md). Używaj fikcyjnych danych. Zachowaj prywatne zrzuty poza repozytorium.
+Przeczytaj, [dlaczego sprawdzamy te zasady](docs/pl/why.md). Wybierz [metodę oceny](docs/pl/audit.md) i przygotuj arkusz dla własnego projektu według [instrukcji](docs/pl/guide.md).
 
-[MITNC-1.1](LICENSE) obejmuje treści, instrukcje, przykłady i narzędzia. Źródła są dostępne na warunkach i z wyłączeniami opisanymi w licencji. Zachowaj pełną licencję w rozpowszechnianych kopiach.
+| Rozdział | Liczba prób |
+|---|---:|
+| [Użyteczność i badania z udziałem ludzi](docs/pl/principles.md) | 13 |
+| [Pismo, kolor, odstępy, kształt i układ](docs/pl/foundations.md) | 21 |
+| [Komponenty i ich stany](docs/pl/components.md) | 20 |
+| [Zadania, język i spójność systemu](docs/pl/patterns.md) | 18 |
+| [Dostępność stron](docs/pl/accessibility.md) | 55 |
+| [Aplikacje natywne](docs/pl/platforms.md) | 5 |
+
+Arkusz zawiera dowody dla zadeklarowanego zakresu. Osoba oceniająca sprawdza, czy uzasadniają każdy wynik. Pokaż też wymagania produktu, wyłączenia i brakujące dowody.
+
+## Wprowadzanie zmian
+
+Aktualizuj oba języki razem. Zachowaj identyfikatory, podaj przypadek poprawny i błędny, pomiń prywatne zrzuty. Odśwież katalog offline i uruchom testy.
+
+```sh
+python3 tools/build_index.py
+python3 -m unittest discover -s tests -v
+```
+
+## Licencja
+
+[MITNC-1.1](LICENSE) obejmuje treści, skille i narzędzia. Źródła są dostępne na warunkach i z wyłączeniami opisanymi w licencji. Do każdej rozpowszechnianej kopii dołącz pełną treść licencji.

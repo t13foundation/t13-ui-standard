@@ -1,37 +1,63 @@
 # T13 UI Standard
 
-[Polski](README.pl.md) · EN
+[![License MITNC-1.1](docs/assets/license-en.svg)](LICENSE)
 
-Bilingual UI design principles, agent skills, and practical tests for usability, accessibility, and visual consistency.
+[PL](README.pl.md) | **EN**
 
-**Try it in two minutes.** Open [the examples](examples/index.html#en) locally. Choose **Table**, show open tasks and add the costs. Turn on **Introduce a fault**, filter again and compare. Both versions look convincing. Only one gives you the right total.
+Nine agent skills and 132 checks for designing, building and reviewing interfaces. Keep your product’s visual identity. Use the same questions to judge whether people can finish a task.
 
-## What to use
+**[Download the skills](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-skills-1.0.0.zip)** · [Offline guide](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-standard-1.0.0.html) · [Checklists (CSV, ZIP)](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-checklists-1.0.0.zip)
 
-1. **Design a task.** Start with [T13 UI Principles](docs/en/principles.md). Pick a [profile](docs/en/foundations.md) for the work people do. Keep the product’s own style.
-2. **Build the states.** Choose [components](docs/en/components.md), then connect them into [complete tasks](docs/en/patterns.md). Include failure and return paths. Apply the [web accessibility checks](docs/en/accessibility.md) as you go.
-3. **Review a result.** Follow the [review procedure](docs/en/audit.md). Write down the scope before testing. Use the [field guide](docs/en/guide.md) to prepare a sheet, attach evidence and check for gaps.
+## Install
 
-The 116 checks have the same identifiers in both languages. A product can add brand and platform checks. Keep the shared outcomes, even if the typography, colours or spacing change.
+1. Unpack the skills archive. Copy the folders you need into your agent’s skills directory. Keep each folder intact, including its references, any scripts and the license.
+2. Start a new conversation and use the exact skill name. The exported folders work independently.
+3. For the interactive index, open the downloaded guide or [index.html](index.html) from a local checkout. Search by topic or rule ID, compare sizes and open the checks behind each skill.
 
-## Agent skills
-
-Run this from the repository root with a 3.10+ interpreter available as `python3`. The built-in modules are enough.
+To build the portable folders from this repository, use `python3` version 3.10 or later. Choose a new destination. The source folders share documentation, so install the exported copies.
 
 ```sh
 python3 tools/review.py export ../t13-ui-skills
 ```
 
-Choose a new destination. Copy any **complete exported folder** into the skill directory supported by your agent. Keep its references and license. Each folder works independently. Source folders in this repository share the same documents. The optional report tool stays in this repository.
+## Choose a skill
 
-- [Design](skills/t13-ui-design/SKILL.md) · [Implementation](skills/t13-ui-implementation/SKILL.md) · [Full review](skills/t13-ui-qa/SKILL.md)
-- [Visual quality](skills/t13-ui-visual-qa/SKILL.md) · [Usability](skills/t13-ui-usability-qa/SKILL.md) · [Accessibility](skills/t13-ui-accessibility-qa/SKILL.md)
-- [Responsive layout](skills/t13-ui-responsive-qa/SKILL.md) · [Content](skills/t13-ui-content-qa/SKILL.md) · [Design system](skills/t13-ui-system-qa/SKILL.md)
+- [t13-ui-design](skills/t13-ui-design/SKILL.md) plans the task, states and visual roles.
+- [t13-ui-implementation](skills/t13-ui-implementation/SKILL.md) builds the agreed design and checks its behaviour.
+- [t13-ui-qa](skills/t13-ui-qa/SKILL.md) plans and combines the review. For a narrower question, choose a specialist.
+  - [Visual quality](skills/t13-ui-visual-qa/SKILL.md)
+  - [Usability](skills/t13-ui-usability-qa/SKILL.md)
+  - [Accessibility](skills/t13-ui-accessibility-qa/SKILL.md)
+  - [Responsive layout](skills/t13-ui-responsive-qa/SKILL.md)
+  - [Content](skills/t13-ui-content-qa/SKILL.md)
+  - [Design system](skills/t13-ui-system-qa/SKILL.md)
 
-> Use `t13-ui-qa` on the sample booking form. Test an empty field, 5 and 2 in both languages. Compare both fault settings with the keyboard. Limit the review to A-3.3.1 and A-3.3.3. Return steps, observations and counts. Keep the files unchanged.
+> Use t13-ui-qa to review saving an address in my application. Try an empty field, correct it and reopen the saved record. Report the steps, observations and evidence for each check. Leave the application unchanged.
 
-## Changes and license
+## Use the checklists
 
-For a contribution, give a case that passes and one that fails. Update both languages together, preserve rule identifiers and run the [checks](docs/en/guide.md). Use invented data. Keep private captures out of contributions.
+Read [why the checks matter](docs/en/why.md), choose the [review method](docs/en/audit.md) and follow the [field guide](docs/en/guide.md) to prepare a sheet for your own project.
 
-[MITNC-1.1](LICENSE) applies to the text, skills, examples and tools. Source is available under the terms and exclusions in the license. Keep the complete license with redistributed copies.
+| Chapter | Checks |
+|---|---:|
+| [Usability and participant measures](docs/en/principles.md) | 13 |
+| [Type, colour, spacing, shape and layout](docs/en/foundations.md) | 21 |
+| [Components and their states](docs/en/components.md) | 20 |
+| [Tasks, language and system consistency](docs/en/patterns.md) | 18 |
+| [Web accessibility](docs/en/accessibility.md) | 55 |
+| [Native applications](docs/en/platforms.md) | 5 |
+
+A completed sheet records evidence for the declared scope. Have a reviewer verify that the evidence supports each result. Keep local requirements, exclusions and missing evidence visible.
+
+## Contribute
+
+Change both languages together. Preserve identifiers, give a case that passes and one that fails, and leave private captures out. Rebuild the offline catalogue and run the checks.
+
+```sh
+python3 tools/build_index.py
+python3 -m unittest discover -s tests -v
+```
+
+## License
+
+[MITNC-1.1](LICENSE) applies to the text, skills and tools. Source is available under its terms and exclusions. Keep the complete license with redistributed copies.

@@ -11,7 +11,7 @@ Start with a task. Say who needs what, where they start and what they should fin
 | UX-05 | Try a double tap and a costly mistake. | One intent creates one result. Show the scope and allow review, reversal or confirmation before irreversible loss. | Count and warning text. |
 | UX-06 | Return midway through a task. | Prior choices, available options and constraints are visible where needed. No memorised code is needed to continue. | Return screen. |
 | UX-07 | Do it once, then ten times. | The route can be found by normal scrolling on the first visit. Record scrolling separately. Frequent work can reuse choices or shortcuts without bypassing safeguards. | Action counts on both routes. |
-| UX-08 | Cover each secondary block in turn. | Each visible block helps decide, act or understand the outcome. Rare options can wait. Cost and risk stay visible. | What is lost when hidden. |
+| UX-08 | Hide each secondary label, icon and block in turn. | Keep what changes a decision, action or understanding. Remove labels above a heading that merely repeat it, empty counters and decorative dividers that imply false groups. Keep cost and risk visible. | What is lost when hidden. |
 | UX-09 | Enter bad data and retry after a network failure. | The message identifies the problem, preserves safe input and gives a working next step. Retry creates no duplicate. | Error, corrected input and count. |
 | UX-10 | Get stuck on an unfamiliar choice. | A nearby explanation or example answers the question. Returning from help keeps the draft. | Question, help route and draft. |
 
@@ -24,3 +24,9 @@ Before a session, write down the audience, task, device, success threshold and c
 | USE-01 | Give the goal without hints. | Count correct outcomes without help against all attempts. Meet the agreed threshold. | Attempts, errors and assists. |
 | USE-02 | Repeat the same task under comparable conditions. | Time and corrections meet the agreed budget without fewer successes. | Median time, spread and retries. |
 | USE-03 | Ask how easy the task felt and why. | Compare responses on the same scale with the agreed goal. Report dissent too. | Distribution and anonymous reasons. |
+
+## Set a fair test
+
+Choose how many people to invite from each group and why. Agree on the first action, last observable result and what counts as help. Keep failed attempts in the success count. Show completion times for successes separately from time spent on failures. Compare a first visit with repeated use. Record the steps saved and any new errors.
+
+Example only. Of 5 people, 4 finished unaided. Their times were 30, 40, 50 and 60 seconds. The median was 45 seconds. The last person needed help after 90 seconds. A target of 4 out of 5 within 60 seconds was met. This tells us nothing about satisfaction. Ask everyone the same question on a scale from 1 (very hard) to 5 (very easy) and record why. Without participants or a known count mark the affected USE rows BLOCKED. Never invent responses.

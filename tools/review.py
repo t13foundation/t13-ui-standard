@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import shutil
@@ -11,13 +12,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("case", "rule", "status", "steps", "observation", "evidence")
-DETAILS = ("version", "task", "setup", "test", "expected", "proof")
+DETAILS = ("version", "task", "setup", "test", "expected", "proof", "plan_id")
 STATES = ("PASS", "FAIL", "BLOCKED", "N/A", "UNTESTED")
+
+SKILLS = {
+    "design", "implementation", "qa", "accessibility-qa", "content-qa",
+    "responsive-qa", "system-qa", "usability-qa", "visual-qa",
+}
 
 # A partial checkout must never silently shrink a full review.
 GROUP_SIZES = {
-    "UX": 10, "USE": 3, "TYPE": 5, "VIS": 6, "LAY": 5,
-    "UI": 16, "FLOW": 9, "COPY": 4, "SYS": 3,
+    "UX": 10, "USE": 3, "TYPE": 6, "VIS": 9, "LAY": 6,
+    "UI": 20, "FLOW": 10, "COPY": 4, "SYS": 4, "NAT": 5,
 }
 WEB_CRITERIA = """
 1.1.1 1.2.1 1.2.2 1.2.3 1.2.4 1.2.5 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5
@@ -51,6 +57,7 @@ def rules(lang):
             result[key] = spec
     missing = REQUIRED - result.keys()
     require(not missing, f"{lang}: missing checks / brak prób: {sorted(missing)}")
+    require(not (result.keys() - REQUIRED), f"{lang}: unexpected checks / nadmiarowe próby")
     return result
 
 
@@ -71,11 +78,15 @@ def fields(obj, allowed):
 def plan(scope, lang):
     fields(scope, ("scope", "version", "cases", "checks"))
     catalog = rules(lang)
-    require(scope["scope"] in ("full", "focused"), "scope")
+    require(scope["scope"] in ("full", "focused", "inspection"), "scope")
     require(isinstance(scope["version"], str) and scope["version"].strip(), "version")
-    selected = list(catalog) if scope["scope"] == "full" else scope["checks"]
-    if scope["scope"] == "full":
-        require("checks" not in scope, "full / checks")
+    if scope["scope"] == "focused":
+        selected = scope["checks"]
+    else:
+        require("checks" not in scope, "full, inspection / checks")
+        selected = [k for k in catalog if scope["scope"] == "full" or not k.startswith("USE-")]
+    # Bind every row to the whole plan, even when a case disappears from both files.
+    plan_id = hashlib.sha256(json.dumps([scope, lang, selected], sort_keys=True).encode()).hexdigest()
     require(isinstance(selected, list) and selected and len(set(selected)) == len(selected), "checks")
     require(isinstance(scope["cases"], list) and scope["cases"], "cases")
     rows = {}
@@ -88,7 +99,7 @@ def plan(scope, lang):
             pair = case["id"], key
             require(key in catalog, f"checks: {key}")
             require(pair not in rows, f"id: {case['id']} (duplicate / duplikat)")
-            rows[pair] = [scope["version"], case["task"], case["setup"], *catalog[key]]
+            rows[pair] = [scope["version"], case["task"], case["setup"], *catalog[key], plan_id]
     return rows
 
 
@@ -103,6 +114,8 @@ def prepare(rows, path):
 def reconcile(rows, path, scope_path=None):
     counts = Counter()
     seen = set()
+    passed = set()
+    evidence = Counter()
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.reader(source, strict=True)
         require(next(reader, []) == [*FIELDS, *DETAILS], "CSV: header / nagłówek")
@@ -120,6 +133,12 @@ def reconcile(rows, path, scope_path=None):
             if status != "UNTESTED":
                 require(steps.strip(), f"{tag}: steps")
                 require(note.strip(), f"{tag}: observation")
+            if status == "PASS":
+                passed.add(case)
+            if status == "N/A":
+                require(not key.startswith("USE-"), f"{tag}: USE requires participants / potrzebni uczestnicy")
+                require(note.startswith(("Reason: ", "Powód: ")) and note.split(":", 1)[1].strip(),
+                        f"{tag}: N/A — Reason: … / Powód: …")
             if status in ("PASS", "FAIL", "N/A"):
                 file = (path.parent / proof).resolve()
                 msg = f"{tag}: evidence / dowód"
@@ -129,8 +148,13 @@ def reconcile(rows, path, scope_path=None):
                 require(not file.samefile(path), f"{msg}: report / raport")
                 if scope_path is not None:
                     require(not file.samefile(scope_path), f"{msg}: scope / zakres")
+                evidence[file] += 1
             counts[status] += 1
     counts["UNTESTED"] += len(rows) - len(seen)
+    for file, uses in evidence.items():
+        if uses > 1:
+            print(f"{file.name}: {uses} rows share evidence / wspólny dowód. Verify each / sprawdź każdy wiersz.", file=sys.stderr)
+    counts["cases_without_pass"] = len({case for case, _ in rows} - passed)
     return counts
 
 
@@ -138,8 +162,18 @@ def export(dest):
     require(not dest.exists(), dest)
     for lang in ("en", "pl"):
         rules(lang)
+    sources = sorted((ROOT / "skills").glob("t13-ui-*"))
+    require({s.name for s in sources} == {"t13-ui-" + name for name in SKILLS},
+            "Incomplete skill set / niepełny zestaw skilli")
+    files = {ROOT / "LICENSE", ROOT / "tools/measure.js"}
+    files.update(folder / "SKILL.md" for folder in sources)
+    for lang in ("en", "pl"):
+        for name in ("guide", "audit", "why"):
+            files.add(ROOT / "docs" / lang / f"{name}.md")
+    for file in files:
+        require(file.is_file() and file.stat().st_size, str(file))
     dest.mkdir(parents=True)
-    for skill in sorted((ROOT / "skills").glob("t13-ui-*")):
+    for skill in sources:
         target = dest / skill.name
         target.mkdir()
         text = (skill / "SKILL.md").read_text(encoding="utf-8")
@@ -174,7 +208,12 @@ def main():
         return 0
     counts = reconcile(rows, args.sheet, args.path)
     print(scope["scope"], len(rows), {k: counts[k] for k in STATES})
-    return int(not counts["PASS"] or counts["PASS"] + counts["N/A"] != len(rows))
+    if counts["cases_without_pass"]:
+        print("Cases without PASS / przypadki bez PASS:", counts["cases_without_pass"])
+    if counts["N/A"]:
+        print("Verify exclusions / sprawdź wyłączenia:", counts["N/A"])
+    print("Structure only. Review evidence and local rules. / Tylko struktura. Sprawdź dowody i reguły lokalne.")
+    return int(bool(counts["cases_without_pass"]) or counts["PASS"] + counts["N/A"] != len(rows))
 
 
 if __name__ == "__main__":
