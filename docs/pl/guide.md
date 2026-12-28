@@ -1,23 +1,40 @@
 # Pierwsza ocena
 
-Otwórz z dysku [przykłady](../../examples/index.html#pl). Wybierz zakładkę **Formularz**. Pozostaw błąd wyłączony, nie wypełniaj pola i naciśnij Enter. Komunikat powinien wskazać pole i dozwolony zakres. Wpisz 2, sprawdź, wróć i potwierdź. Liczba powinna się zachować. Po włączeniu błędu sam komunikat „Błąd” nie wyjaśni, co zrobić.
+Otwórz z dysku [przykłady](../../examples/index.html#pl). Wybierz zakładkę **Formularz**. Pozostaw opcję **Dodaj błąd** wyłączoną.
+
+1. Naciskaj Tab, aż trafisz do pola **Liczba miejsc (1–4)**. Zostaw je puste i naciśnij Enter. Czy komunikat podaje nazwę pola i dozwolony zakres?
+2. Wpisz 2, wybierz **Sprawdź**, a potem **Zmień**. Upewnij się, że w polu nadal jest 2.
+3. Wybierz ponownie **Sprawdź**, a potem **Zarezerwuj**. Sprawdź liczbę miejsc na ekranie potwierdzenia.
+4. Włącz opcję **Dodaj błąd**. Wróć do pustego pola klawiszami Shift+Tab i naciśnij Enter. Samo słowo „Błąd” nie mówi, które pole poprawić ani jak to zrobić.
 
 ## Przygotuj arkusz
 
-Skopiuj [zakres](../../examples/scope.json) do prywatnego katalogu poza repozytorium. Zastąp wersję oznaczeniem badanej kompilacji. Dla każdej pary zadania i konfiguracji podaj osobny przypadek z unikalnym identyfikatorem. Uwzględnij wejście, rolę, dane, oczekiwany stan, język, motyw, sposób obsługi, urządzenie, szerokość, wysokość i środowisko. Zapisz osobno wyłączone kombinacje. Ustal i zachowaj zakres przed pierwszą próbą.
-
-Tryb `focused` obejmuje wypisane próby. Aby uwzględnić wszystkie zasady dla każdego przypadku, ustaw `scope` na `full` i usuń `checks`. Narzędzie nie wykryje brakujących przypadków. Porównaj listę ze spisem produktu. Pełny katalog zastosowany do próbki nadal obejmuje tylko tę próbkę.
-
-Wypróbuj dołączony zakres z katalogu głównego repozytorium. Wybierz nową ścieżkę arkusza. Językiem domyślnym jest angielski. W obu poleceniach wybierz ten sam język.
+Aby sprawdzić dołączony zakres, uruchom oba polecenia w katalogu głównym repozytorium. Wybierz nową ścieżkę arkusza. W obu poleceniach wybierz ten sam język.
 
 ```sh
 python3 tools/review.py plan examples/scope.json ../trial.csv --lang pl
 python3 tools/review.py check examples/scope.json ../trial.csv --lang pl
 ```
 
-Pierwsze sprawdzenie powinno wykazać 4 UNTESTED. Zmieniaj wyłącznie `status`, `steps`, `observation` i `evidence`. Użyj przecinka jako separatora, kodowania UTF-8 i komórek tekstowych. Pomiń dane prywatne. Podaj ścieżkę do dowodu względem arkusza, np. `proof/01.txt`. Plik tekstowy może wskazywać kilka zrzutów. Uwzględnij czas, środowisko, pomiary i konkretny krok. Przy blokadzie opisz podjęte kroki i przeszkodę. N/A wymaga uzasadnienia i dowodu.
+Pierwsze sprawdzenie powinno wykazać 4 UNTESTED. Wykonaj próbę z każdego wiersza i uzupełnij tylko cztery komórki.
+
+- W `status` wpisz [wynik](audit.md). PASS wymaga dowodu.
+- W `steps` wypisz wykonane kroki.
+- W `observation` opisz, co się stało.
+- W `evidence` podaj ścieżkę do pliku, który pozwala sprawdzić wynik.
+
+Użyj przecinka jako separatora, kodowania UTF-8 i komórek tekstowych. Pomiń dane prywatne. Podaj ścieżkę do dowodu względem arkusza, np. `proof/01.txt`. Plik tekstowy może wskazywać kilka zrzutów. Uwzględnij czas, środowisko, pomiary i konkretny krok. Przy blokadzie opisz podjęte kroki i przeszkodę. N/A wymaga uzasadnienia i dowodu.
 
 Uruchom ponownie `check`. Kod 0 oznacza rozliczenie zadeklarowanych wierszy z przynajmniej jednym PASS i udokumentowanymi wyłączeniami. Kod 1 oznacza niepełną ocenę lub wadę. Kod 2 oznacza niepoprawne dane, zmienione kolumny, duplikaty lub brak plików. Narzędzie sprawdza obecność i rozmiar pliku. Samodzielnie oceń jego treść. Zrzut ekranu nie potwierdzi odczytu głosowego, trwałości zapisu ani obsługi klawiaturą.
+
+## Oceń swój produkt
+
+Skopiuj [przykładowy zakres](../../examples/scope.json) do prywatnego katalogu. W **obu poleceniach** zastąp `examples/scope.json` ścieżką do swojej kopii. W trakcie oceny zachowaj ustaloną kopię bez zmian. Dla innych warunków przygotuj osobny zakres i arkusz.
+
+- W polu `version` podaj wersję produktu. Wpisz `focused` w polu `scope`, aby sprawdzić zasady z listy `checks`. Aby sprawdzić wszystkie 116 zasad dla każdego przypadku, wpisz `full` i usuń `checks`.
+- Każdą kombinację opisz osobno w `cases`. Użyj dokładnie trzech pól. W `id` wpisz unikalną nazwę, w `task` zadanie i oczekiwany wynik, a w `setup` warunki próby. Podaj tam widok początkowy, dane, rolę, język, motyw, sposób obsługi, urządzenie, szerokość, wysokość, środowisko i ustawienie błędu. Narzędzie odrzuci dodatkowe pola i powtórzone klucze.
+- Porównaj listę z ekranami produktu i uzasadnij wyłączenia. Narzędzie samo nie znajdzie brakującego ekranu. Sprawdzenie wszystkich zasad na jednym ekranie nadal obejmuje tylko ten ekran.
+- Przechowuj zakres, wynik i dowody oddzielnie. Arkusz i definicja zakresu nie mogą służyć jako własny dowód. Narzędzie sprawdza obecność i rozmiar pliku. Oceń samodzielnie, czy jego treść potwierdza wynik.
 
 ## Sprawdź same testy
 

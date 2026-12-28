@@ -129,3 +129,57 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(result("PASS"), 0)
         for status in ("BLOCKED", "FAIL", "UNTESTED", "N/A"):
             self.assertEqual(result(status), 1)
+
+    def test_scope_cannot_silently_drop_conditions(self):
+        for extra in ("data", "fault", "expected"):
+            case = self.scope["cases"][0] | {extra: False}
+            with self.assertRaisesRegex(ValueError, extra):
+                plan(self.scope | {"cases": [case]}, "en")
+        with self.assertRaisesRegex(ValueError, "settings"):
+            plan(self.scope | {"settings": "mobile"}, "en")
+
+    def test_duplicate_keys_at_any_depth(self):
+        from tools.review import unique_fields
+
+        for raw in ('{"checks": [1, 2], "checks": [1]}', '{"cases":[{"id":"a","id":"b"}]}'):
+            with self.assertRaisesRegex(ValueError, "duplicate key"):
+                json.loads(raw, object_pairs_hook=unique_fields)
+
+    def test_scope_cannot_be_its_own_proof(self):
+        scope_path = self.root / "scope.json"
+        scope_path.write_text(json.dumps(self.scope))
+        self.data[1][5] = scope_path.name
+        with self.sheet.open("w", newline="") as out:
+            csv.writer(out).writerows(self.data)
+        with self.assertRaisesRegex(ValueError, "evidence.*scope"):
+            reconcile(self.rows, self.sheet, scope_path)
+
+    def test_diagnostics_name_the_field_and_case(self):
+        for index in (3, 4, 5, 6, 8, 10):
+            old = self.data[1][index]
+            self.data[1][index] = ""
+            with self.assertRaisesRegex(ValueError, f"form-01.*{self.data[0][index]}"):
+                self.check()
+            self.data[1][index] = old
+
+    def test_all_document_pairs(self):
+        en, pl = (ROOT / "docs" / lang for lang in ("en", "pl"))
+        self.assertEqual({p.name for p in en.glob("*.md")}, {p.name for p in pl.glob("*.md")})
+        for page in en.glob("*.md"):
+            first, second = page.read_text(), (pl / page.name).read_text()
+            for pattern in (r"^#+ ", r"\d+", r"https?://[^)]+"):
+                self.assertEqual(re.findall(pattern, first, re.M), re.findall(pattern, second, re.M), page)
+
+    def test_incomplete_catalogue_cannot_shrink_a_review(self):
+        import shutil
+        from unittest.mock import patch
+
+        shutil.copytree(ROOT / "docs", self.root / "docs")
+        (self.root / "docs/en/accessibility.md").unlink()
+        full = {"version": "1", "cases": self.scope["cases"], "scope": "full"}
+        with patch("tools.review.ROOT", self.root):
+            with self.assertRaisesRegex(ValueError, "A-1.1.1"):
+                plan(full, "en")
+            with self.assertRaisesRegex(ValueError, "A-1.1.1"):
+                export(self.root / "out")
+            self.assertFalse((self.root / "out").exists())

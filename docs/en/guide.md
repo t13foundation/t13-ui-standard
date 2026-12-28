@@ -1,23 +1,40 @@
 # A first review
 
-Open [the examples](../../examples/index.html#en) from disk. Choose **Form**. Keep the fault off, leave the field empty and press Enter. There should be a message naming the field and the allowed range. Enter 2, review, go back, then confirm. The number must survive. With the fault on, “Error” leaves the next step unclear.
+Open [the examples](../../examples/index.html#en) from disk. Choose **Form**. Leave **Introduce a fault** unchecked.
+
+1. Press Tab until you reach **Number of seats (1–4)**. Leave the field empty and press Enter. Does the message name the field and the allowed range?
+2. Enter 2, choose **Review**, then **Edit**. Check that the field still shows 2.
+3. Choose **Review** again, then **Reserve**. Check the number on the confirmation screen.
+4. Turn on **Introduce a fault**. Use Shift+Tab to return to the empty field and press Enter. The word “Error” leaves you guessing which field to fix and how.
 
 ## Prepare a sheet
 
-Copy [the scope](../../examples/scope.json) to a private directory outside the repository. Replace the version with your build identifier. Use one case per task and setting. Give each a unique ID. Include the entry point, role, data, expected state, language, theme, input, device, width, height and environment. Record any excluded combinations separately. Freeze the reviewed scope before running the first case.
-
-Use `focused` for explicitly listed checks. To run every rule per case change `scope` to `full` and remove `checks`. The tool cannot discover missing cases. Compare the list to the product inventory. A full catalogue on a sample still covers only that sample.
-
-Try the included scope from the repository root. Choose a new sheet path. The default language is English. Use the same language for both commands.
+Run the two commands below in the repository folder to try the sample. Choose a new sheet path. Use the same language for both commands.
 
 ```sh
 python3 tools/review.py plan examples/scope.json ../trial.csv --lang en
 python3 tools/review.py check examples/scope.json ../trial.csv --lang en
 ```
 
-The first check should show 4 UNTESTED. Edit only `status`, `steps`, `observation` and `evidence`. Use a comma separator, UTF-8 and plain text cells. Keep private data out of the sheet. Use an evidence path relative to the sheet, such as `proof/01.txt`. A text file can index multiple captures. Include time, environment, measured values and the exact step. A blocked row needs the attempted steps and the obstacle. N/A needs a reason and proof.
+The first check should show 4 UNTESTED. For each row, follow the test and fill in just four cells.
+
+- `status` records the [outcome](audit.md). Use PASS only with proof.
+- `steps` lists what you did.
+- `observation` describes what actually happened.
+- `evidence` points to a file that lets someone check the result.
+
+Use a comma separator, UTF-8 and plain text cells. Keep private data out of the sheet. Use an evidence path relative to the sheet, such as `proof/01.txt`. A text file can index multiple captures. Include time, environment, measured values and the exact step. A blocked row needs the attempted steps and the obstacle. N/A needs a reason and proof.
 
 Run `check` again. Exit 0 means the declared rows reconcile with at least one PASS and only supported exclusions. Exit 1 means incomplete work or a failed check. Exit 2 means invalid input, changed columns, duplicate rows or missing files. The tool checks file presence and size. Review the content yourself. A screenshot cannot prove spoken output, persistence or keyboard operation.
+
+## Review your product
+
+Copy [the sample scope](../../examples/scope.json) to a private folder. Replace `examples/scope.json` in **both commands** with the path to your copy. Keep the approved copy unchanged during the review. For a different configuration, create a new scope and a new sheet.
+
+- Set `version` to the build under review. Use `scope` set to `focused` for the rules listed in `checks`. For all 116 rules per case, use `full` and remove `checks`.
+- Give each combination its own entry in `cases`. Use exactly three fields. Put a unique name in `id`, the task and expected result in `task`, and the conditions in `setup`. Describe the starting view, data, role, language, theme, input method, device, width, height, environment and fault setting there. Extra fields and duplicate keys are rejected.
+- Compare this list with the real screens and record reasons for exclusions. The tool cannot find a missing screen. Running every check on one screen still covers just that screen.
+- Keep the scope file, results and evidence separate. A report or the scope definition cannot serve as its own evidence. The checker verifies file presence and size. Decide whether the contents support the result.
 
 ## Test the tests
 

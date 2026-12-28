@@ -11,7 +11,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("case", "rule", "status", "steps", "observation", "evidence")
+DETAILS = ("version", "task", "setup", "test", "expected", "proof")
 STATES = ("PASS", "FAIL", "BLOCKED", "N/A", "UNTESTED")
+
+# A partial checkout must never silently shrink a full review.
+GROUP_SIZES = {
+    "UX": 10, "USE": 3, "TYPE": 5, "VIS": 6, "LAY": 5,
+    "UI": 16, "FLOW": 9, "COPY": 4, "SYS": 3,
+}
+WEB_CRITERIA = """
+1.1.1 1.2.1 1.2.2 1.2.3 1.2.4 1.2.5 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5
+1.4.1 1.4.2 1.4.3 1.4.4 1.4.5 1.4.10 1.4.11 1.4.12 1.4.13
+2.1.1 2.1.2 2.1.4 2.2.1 2.2.2 2.3.1 2.4.1 2.4.2 2.4.3 2.4.4
+2.4.5 2.4.6 2.4.7 2.4.11 2.5.1 2.5.2 2.5.3 2.5.4 2.5.7 2.5.8
+3.1.1 3.1.2 3.2.1 3.2.2 3.2.3 3.2.4 3.2.6 3.3.1 3.3.2 3.3.3 3.3.4
+3.3.7 3.3.8 4.1.2 4.1.3
+"""
+REQUIRED = {f"A-{number}" for number in WEB_CRITERIA.split()} | {
+    f"{group}-{number:02d}"
+    for group, size in GROUP_SIZES.items()
+    for number in range(1, size + 1)
+}
 
 
 def require(ok, message):
@@ -29,11 +49,27 @@ def rules(lang):
             require(re.fullmatch(r"[A-Z]+-[0-9.]+", key) and key not in result, key)
             require(len(spec) == 3 and all(spec), line)
             result[key] = spec
-    require(result, lang)
+    missing = REQUIRED - result.keys()
+    require(not missing, f"{lang}: missing checks / brak prób: {sorted(missing)}")
     return result
 
 
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"JSON: duplicate key / powtórzony klucz: {key}")
+        result[key] = value
+    return result
+
+
+def fields(obj, allowed):
+    require(isinstance(obj, dict), "JSON: object required / wymagany obiekt")
+    unknown = set(obj) - set(allowed)
+    require(not unknown, f"JSON: unknown fields / nieznane pola: {sorted(unknown)}")
+
+
 def plan(scope, lang):
+    fields(scope, ("scope", "version", "cases", "checks"))
     catalog = rules(lang)
     require(scope["scope"] in ("full", "focused"), "scope")
     require(isinstance(scope["version"], str) and scope["version"].strip(), "version")
@@ -44,11 +80,14 @@ def plan(scope, lang):
     require(isinstance(scope["cases"], list) and scope["cases"], "cases")
     rows = {}
     for case in scope["cases"]:
+        fields(case, ("id", "task", "setup"))
         for field in ("id", "task", "setup"):
             require(isinstance(case[field], str) and case[field].strip(), field)
+        require(case["id"].strip() == case["id"], "id: whitespace / zbędne odstępy")
         for key in selected:
             pair = case["id"], key
-            require(key in catalog and pair not in rows, pair)
+            require(key in catalog, f"checks: {key}")
+            require(pair not in rows, f"id: {case['id']} (duplicate / duplikat)")
             rows[pair] = [scope["version"], case["task"], case["setup"], *catalog[key]]
     return rows
 
@@ -56,28 +95,40 @@ def plan(scope, lang):
 def prepare(rows, path):
     with path.open("x", encoding="utf-8", newline="") as out:
         writer = csv.writer(out)
-        writer.writerow((*FIELDS, "version", "task", "setup", "test", "expected", "proof"))
+        writer.writerow((*FIELDS, *DETAILS))
         for pair, spec in rows.items():
             writer.writerow((*pair, "UNTESTED", "", "", "", *spec))
 
 
-def reconcile(rows, path):
+def reconcile(rows, path, scope_path=None):
     counts = Counter()
     seen = set()
     with path.open(encoding="utf-8-sig", newline="") as source:
-        reader = csv.reader(source)
-        require(next(reader, []) == [*FIELDS, "version", "task", "setup", "test", "expected", "proof"], "CSV")
-        for case, key, status, steps, note, proof, *spec in reader:
+        reader = csv.reader(source, strict=True)
+        require(next(reader, []) == [*FIELDS, *DETAILS], "CSV: header / nagłówek")
+        for record in reader:
+            require(len(record) == len(FIELDS) + len(DETAILS), f"CSV: line / wiersz {reader.line_num}")
+            case, key, status, steps, note, proof, *spec = record
             pair = case, key
-            require(pair in rows and pair not in seen and rows[pair] == spec, pair)
+            tag = f"{case} / {key}"
+            require(pair in rows, f"{tag}: outside scope / poza zakresem")
+            require(pair not in seen, f"{tag}: duplicate row / powtórzony wiersz")
+            for name, actual, planned in zip(DETAILS, spec, rows[pair]):
+                require(actual == planned, f"{tag}: {name} changed / zmiana pola {name}")
             seen.add(pair)
-            require(status in STATES, pair)
+            require(status in STATES, f"{tag}: status")
             if status != "UNTESTED":
-                require(steps.strip() and note.strip(), pair)
+                require(steps.strip(), f"{tag}: steps")
+                require(note.strip(), f"{tag}: observation")
             if status in ("PASS", "FAIL", "N/A"):
                 file = (path.parent / proof).resolve()
-                require(proof.strip() and file.is_relative_to(path.parent.resolve()), pair)
-                require(file != path.resolve() and file.is_file() and file.stat().st_size, pair)
+                msg = f"{tag}: evidence / dowód"
+                require(proof.strip() and not Path(proof).is_absolute(), f"{msg}: relative path / ścieżka względna")
+                require(file.is_relative_to(path.parent.resolve()), f"{msg}: outside folder / poza katalogiem")
+                require(file.is_file() and file.stat().st_size, f"{msg}: missing or empty / brak pliku lub pusty plik")
+                require(not file.samefile(path), f"{msg}: report / raport")
+                if scope_path is not None:
+                    require(not file.samefile(scope_path), f"{msg}: scope / zakres")
             counts[status] += 1
     counts["UNTESTED"] += len(rows) - len(seen)
     return counts
@@ -85,6 +136,8 @@ def reconcile(rows, path):
 
 def export(dest):
     require(not dest.exists(), dest)
+    for lang in ("en", "pl"):
+        rules(lang)
     dest.mkdir(parents=True)
     for skill in sorted((ROOT / "skills").glob("t13-ui-*")):
         target = dest / skill.name
@@ -109,16 +162,17 @@ def main():
     parser.add_argument("--lang", choices=["en", "pl"], default="en")
     args = parser.parse_args()
     if args.action == "export":
+        require(args.sheet is None, "export: destination only / tylko katalog docelowy")
         export(args.path)
         return 0
     require(args.sheet, "CSV")
-    scope = json.loads(args.path.read_text(encoding="utf-8"))
+    scope = json.loads(args.path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
     rows = plan(scope, args.lang)
     if args.action == "plan":
         prepare(rows, args.sheet)
         print(len(rows))
         return 0
-    counts = reconcile(rows, args.sheet)
+    counts = reconcile(rows, args.sheet, args.path)
     print(scope["scope"], len(rows), {k: counts[k] for k in STATES})
     return int(not counts["PASS"] or counts["PASS"] + counts["N/A"] != len(rows))
 

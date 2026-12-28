@@ -40,6 +40,7 @@ async function run() {
         }
         enter(0);
         const filter = q("#filter");
+        assert(filter.offsetHeight >= 44 && filter.offsetWidth >= 44, "LAY-03");
         filter.selectedIndex = 1;
         filter.dispatchEvent(new Event("change"));
         const sum = [...doc.querySelectorAll("td:last-child")].reduce((n, cell) => n + Number(cell.textContent), 0);
@@ -54,6 +55,8 @@ async function run() {
         const specific = text.includes("1") && text.includes("4") && /seats|miejsc/.test(text);
         assert(text && specific !== fault && doc.activeElement === q("#seats"), "A-3.3.3");
         q("#seats").value = "2";
+        q("#seats").dispatchEvent(new Event("input"));
+        assert(!q("#seats").hasAttribute("aria-invalid") && !q("#error").textContent, "UX-09");
         q("form").requestSubmit();
         q("#back").click();
         assert(q("#seats").value === "2", "FLOW-03");

@@ -16,7 +16,7 @@ function inventory() {
     [t("Paint a door", "Malowanie drzwi"), open, 25]
   ];
   surface.innerHTML = `<h2 id="heading">${t("Repair costs", "Koszty napraw")}</h2>
-    <label>${t("Status", "Stan")} <select id="filter">${[all, open, done].map(s => `<option>${s}</option>`).join("")}</select></label>
+    <label>${t("Status", "Stan")} <span class="choice"><select id="filter">${[all, open, done].map(s => `<option>${s}</option>`).join("")}</select></span></label>
     <div class="table-scroll" role="region" aria-label="${t("Cost breakdown", "Zestawienie kosztów")}" tabindex="0"><table aria-labelledby="heading"><thead><tr><th scope="col">${t("Task", "Zadanie")}</th><th scope="col">${t("Status", "Stan")}</th><th scope="col">${t("Cost", "Koszt")}</th></tr></thead><tbody></tbody></table></div>
     <p role="status" id="total"></p>`;
   function update() {
@@ -44,6 +44,10 @@ function booking() {
       <p id="error" role="alert"></p><button class="primary">${t("Review", "Sprawdź")}</button></form>`;
     const field = byId("seats");
     field.value = seats;
+    field.oninput = () => {
+      field.removeAttribute("aria-invalid");
+      byId("error").textContent = "";
+    };
     surface.querySelector("form").onsubmit = event => {
       event.preventDefault();
       seats = field.value.trim();
@@ -79,7 +83,7 @@ function reading() {
 function show() {
   const cases = [
     ["FLOW-04", t("Check the sum", "Sprawdź sumę"), t("Show open tasks. Add the two costs and compare the total.", "Pokaż otwarte zadania. Dodaj oba koszty i porównaj wynik z sumą."), t("12 + 25 = 37. A total of 77 includes the hidden row.", "12 + 25 = 37. Wynik 77 uwzględnia ukryty wiersz."), inventory],
-    ["A-3.3.1 · A-3.3.3", t("Recover from a mistake", "Popraw błąd"), t("Leave the field blank. Try again with 2. Review and confirm.", "Zostaw puste pole. Potem wpisz 2. Sprawdź i potwierdź."), t("The message must name the field and tell you how to fix it. “Error” does neither.", "Komunikat ma wskazać pole i sposób poprawy. Sam „Błąd” nie daje żadnej z tych informacji."), booking],
+    ["A-3.3.1 · A-3.3.3", t("Recover from a mistake", "Popraw błąd"), t("Leave the field empty and choose Review. Enter 2, choose Review again, then Reserve.", "Zostaw puste pole i wybierz „Sprawdź”. Wpisz 2, wybierz ponownie „Sprawdź”, a potem „Zarezerwuj”."), t("The message must name the field and tell you how to fix it. “Error” does neither.", "Komunikat ma wskazać pole i sposób poprawy. Sam „Błąd” nie daje żadnej z tych informacji."), booking],
     ["A-1.4.3", t("Measure contrast", "Zmierz kontrast"), t("Measure the paragraph against its background in both versions.", "Zmierz kontrast akapitu względem tła w obu wersjach."), t("These letters need at least 4.5:1. The pale version is about 2.3:1.", "Te litery wymagają co najmniej 4,5:1. Jasna wersja ma około 2,3:1."), reading]
   ];
   const [ref, test, task, answer, render] = cases[view];
