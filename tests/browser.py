@@ -56,6 +56,26 @@ def check_guide(page):
     assert not errors, errors
 
 
+def check_brand(page):
+    page.goto(GUIDE + "#pl/critique")
+    page.wait_for_selector("#skill")
+    brand = page.get_by_role("link", name="T13 UI Standard", exact=True)
+    assert brand.locator("svg").is_visible()
+    for width in (320, 390, 577, 897, 1360):
+        page.set_viewport_size({"width": width, "height": 844})
+        for size in ("100%", "200%"):
+            page.evaluate("size => document.documentElement.style.fontSize = size", size)
+            assert brand.locator("span").evaluate("""label => {
+                const text = label.getBoundingClientRect();
+                const lang = document.querySelector(".languages").getBoundingClientRect();
+                return text.height <= 2 * parseFloat(getComputedStyle(label).lineHeight) + 1
+                    && (text.right <= lang.left || text.bottom <= lang.top);
+            }"""), (width, size)
+    brand.click()
+    page.wait_for_selector(".tree")
+    assert page.url.endswith("#pl/map")
+
+
 def check_measurement(page):
     measure = (ROOT / "tools/measure.js").read_text(encoding="utf-8")
     page.set_content('<div><button style="width:160px;height:60px">Save</button></div>'
@@ -81,5 +101,6 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         check_guide(browser.new_page())
+        check_brand(browser.new_page())
         check_measurement(browser.new_page())
         browser.close()
