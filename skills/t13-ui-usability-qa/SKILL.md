@@ -7,9 +7,11 @@ description: "Review whether people can finish a task and recover. Oceń możliw
 
 ## EN
 
-Review whether people can finish a task and recover. Use the task language. Read the review procedure first, then the linked checklists. Confirm the local profile and scope before testing.
+Review whether people can finish a task and recover. Use the task language. Read the procedure in the task language. Open only chapters needed for the checks below. Confirm the local profile and scope before testing.
 
-[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
+Use AP-02, AP-04 and AP-06 to AP-09 where relevant. Check whether removing a cue increases wrong turns or hides a choice. Preserve useful repetition.
+
+[Review procedure](../../docs/en/audit.md) · [Principles](../../docs/en/principles.md) · [Patterns](../../docs/en/patterns.md) · [Anti-patterns](../../docs/en/antipatterns.md)
 
 Before reading the source, predict the action from the view. Check UX and FLOW, including FLOW-10. Label predictions as expert judgement. For USE document participant counts, measures and limits.
 
@@ -19,9 +21,11 @@ Agree on a start and finish before counting. Count repeated attempts within each
 
 ## PL
 
-Oceń możliwość wykonania zadania i naprawienia błędów. Użyj języka zadania. Przeczytaj najpierw procedurę oceny, potem podane listy kontrolne. Przed próbami ustal profil i zakres.
+Oceń możliwość wykonania zadania i naprawienia błędów. Użyj języka zadania. Przeczytaj procedurę w języku zadania. Otwórz tylko rozdziały potrzebne do wskazanych prób. Przed próbami ustal profil i zakres.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)
+W razie potrzeby sprawdź AP-02, AP-04 oraz AP-06 do AP-09. Ustal, czy usunięcie wskazówki prowadzi do pomyłek lub ukrywa wybór. Zachowaj pomocne powtórzenia.
+
+[Procedura oceny](../../docs/pl/audit.md) · [Zasady](../../docs/pl/principles.md) · [Wzorce](../../docs/pl/patterns.md) · [Antywzorce](../../docs/pl/antipatterns.md)
 
 Przed lekturą kodu przewidź działanie na podstawie widoku. Sprawdź UX i FLOW, w tym FLOW-10. Oznacz przewidywania jako ocenę ekspercką. Dla USE zapisz liczebność grup, miary i ograniczenia.
 

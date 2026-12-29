@@ -1,15 +1,17 @@
 ---
 name: t13-ui-content-qa
-description: "Review wording, errors and translations in context. Sprawdź teksty, błędy i tłumaczenia w kontekście."
+description: "Review interface labels, errors and translations in context. Sprawdź etykiety, błędy i tłumaczenia w interfejsie."
 ---
 
 # T13 UI Standard
 
 ## EN
 
-Review wording, errors and translations in context. Use the task language. Read the review procedure first, then the linked checklists. Confirm the local profile and scope before testing.
+Review interface labels, errors and translations in context. Use the task language. Read the procedure in the task language. Open only chapters needed for the checks below. Confirm the local profile and scope before testing.
 
-[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
+Use AP-01 to AP-06 for claims, images and headings. Trace claims to their sources. Never invent quotes or numbers. Compare emphasis and captions under AP-11 and AP-14.
+
+[Review procedure](../../docs/en/audit.md) · [Principles](../../docs/en/principles.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Anti-patterns](../../docs/en/antipatterns.md)
 
 Check COPY plus A-2.4.2, A-2.4.4, A-2.4.6, A-2.5.3, A-3.1.1, A-3.1.2 and A-3.3.1 through A-3.3.3. Compare visible and spoken text.
 
@@ -19,9 +21,11 @@ Check zero, one, several, the allowed limits and one step beyond each limit. Com
 
 ## PL
 
-Sprawdź teksty, błędy i tłumaczenia w kontekście. Użyj języka zadania. Przeczytaj najpierw procedurę oceny, potem podane listy kontrolne. Przed próbami ustal profil i zakres.
+Sprawdź etykiety, błędy i tłumaczenia w interfejsie. Użyj języka zadania. Przeczytaj procedurę w języku zadania. Otwórz tylko rozdziały potrzebne do wskazanych prób. Przed próbami ustal profil i zakres.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)
+Sprawdź AP-01 do AP-06 przy obietnicach, obrazach i nagłówkach. Znajdź źródła deklaracji. Nie wymyślaj cytatów ani liczb. Porównaj akcenty i podpisy według AP-11 i AP-14.
+
+[Procedura oceny](../../docs/pl/audit.md) · [Zasady](../../docs/pl/principles.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Antywzorce](../../docs/pl/antipatterns.md)
 
 Sprawdź COPY oraz A-2.4.2, A-2.4.4, A-2.4.6, A-2.5.3, A-3.1.1, A-3.1.2 i zakres od A-3.3.1 do A-3.3.3. Porównaj tekst widoczny i odczytany.
 

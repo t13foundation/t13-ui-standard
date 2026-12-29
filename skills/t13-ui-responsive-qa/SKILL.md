@@ -7,9 +7,11 @@ description: "Test layout changes, zoom, touch and small windows. Sprawdź zmian
 
 ## EN
 
-Test layout changes, zoom, touch and small windows. Use the task language. Read the review procedure first, then the linked checklists. Confirm the local profile and scope before testing.
+Test layout changes, zoom, touch and small windows. Use the task language. Read the procedure in the task language. Open only chapters needed for the checks below. Confirm the local profile and scope before testing.
 
-[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
+Check AP-06, AP-07, AP-14 and AP-20 across breakpoints where applicable. Compare the same intent after reflow. Preserve information even when the composition changes.
+
+[Review procedure](../../docs/en/audit.md) · [Foundations](../../docs/en/foundations.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md) · [Anti-patterns](../../docs/en/antipatterns.md)
 
 Check TYPE-06 and LAY-06. Pair long translations with narrow panels. For native layouts include NAT-02 through NAT-05.
 
@@ -21,9 +23,11 @@ For a web measurement, evaluate the [optional function](../../tools/measure.js) 
 
 ## PL
 
-Sprawdź zmiany układu, powiększenie, dotyk i małe okna. Użyj języka zadania. Przeczytaj najpierw procedurę oceny, potem podane listy kontrolne. Przed próbami ustal profil i zakres.
+Sprawdź zmiany układu, powiększenie, dotyk i małe okna. Użyj języka zadania. Przeczytaj procedurę w języku zadania. Otwórz tylko rozdziały potrzebne do wskazanych prób. Przed próbami ustal profil i zakres.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)
+Sprawdź właściwe próby AP-06, AP-07, AP-14 i AP-20 po obu stronach progów układu. Porównaj to samo zadanie. Po zmianie kompozycji zachowaj dostęp do informacji.
+
+[Procedura oceny](../../docs/pl/audit.md) · [Podstawy](../../docs/pl/foundations.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md) · [Antywzorce](../../docs/pl/antipatterns.md)
 
 Sprawdź TYPE-06 i LAY-06. Łącz długie tłumaczenia z wąskimi panelami. W układach natywnych uwzględnij NAT-02 do NAT-05.
 

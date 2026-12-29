@@ -9,6 +9,8 @@
 7. Mark harm, blocked task, extra work or polish. State who is affected. Distinguish an observed obstacle from a preference. For a judgement, show the competing cues, the mistaken action they invite and the smallest correction. Without a criterion or observation, label it a suggestion.
 8. Count every status against the frozen total. Any failure, missing row, blocked check or untested case prevents acceptance of that scope. Use UNTESTED for planned cases awaiting a run. Repeats count as attempts within a case. An empty set proves nothing. Repeat the failure and a nearby valid case after repair. Record the new version and preserve the original result.
 
+For a question about the concept, use design critique. For a measured visual issue, use visual QA. For an inspection or full review include all 20 [anti-pattern checks](antipatterns.md). Record the same underlying issue once in the summary, retaining every related row and its evidence.
+
 ## Which rule wins?
 
 Required outcomes apply across brands. Local systems can add checks and replace starting values with named roles. A local value cannot waive access, safety or a required outcome. If two obligations conflict, record both and block the decision. For an exception give scope, reason, owner, alternative proof and a review trigger. Check the conditions of external exceptions in the original specification.
@@ -30,15 +32,21 @@ Focus is the place where the next key will act. A breakpoint is the width where 
 ## Decide before you count
 
 - External requirements follow their own conditions. A- uses web criteria or a labelled native adaptation. NAT covers native surfaces. Keep the date and source. For each task assign the rules to the actual views, roles and states. Record why a rule does not apply.
-- Test every supported value. Cross conditions that can interact, such as language × width, theme × state and role × action. Include PL at 320 CSS px even if EN worked there. Group identical conditions only with proof that the same implementation and inputs apply. List untested combinations. A sample or a collection of focused reports never becomes a full run by addition.
+- Test every supported value. Cross conditions that can interact, such as language × width, theme × state and role × action. At 320 CSS px include each supported language. For right-to-left layouts check reading order, direction of navigation and mixed numbers. Group identical conditions only with proof that the same implementation and inputs apply. List untested combinations. A sample or a collection of focused reports never becomes a full run by addition.
 - For an expert inspection separate the 3 USE checks. When a full report needs people or spoken output, missing evidence means BLOCKED. Never invent a pass. A missing screen stays UNTESTED.
 - A required outcome can block acceptance. A starting value is advice until the product adopts it. For example, a square panel with a round button passes the shape check if both roles match and the focus outline fits. Enforce a local rule separately. A broken contract needs a finding even when all shared checks pass.
+
+## Check each part of the task
+
+Where one rule covers several controls, exercise each applicable control separately. For example, try tabs and pagination separately under UI-06. Do not pass both based on one. Check whether refusing or cancelling is as clear as agreeing. Try a slow connection. Record time to first usable action against the product target.
+
+For style judgements identify an observable feature and its effect on the task or intended experience. “Fits the brand” alone is insufficient. In an AP-16 example a poster shifts from daylight to night in concert order. A flat background loses the time cue. Times must still be legible without colour. If both versions work and only the mood differs, record a suggestion.
 
 ## Hand over the result
 
 Use one line per case and rule. Record the version, conditions, action, expected result, observed result, status, evidence file and exact location within it. Then record impact, correction and retest. For N/A explain the absent condition and how you verified it. For BLOCKED record the attempt and missing evidence. Do not copy one observation over an entire group.
 
-Example. On a keyboard in PL at 390 px, submit an empty form. Expect the name and range. Only “Błąd” appears. Mark A-3.3.3 FAIL. Point to the message in the recording at 00:08. A still image cannot establish what was spoken. Leave that claim BLOCKED.
+Example. On a keyboard in PL at 390 px, submit an empty form. Expect the name and range. Only “Błąd” appears. Mark both A-3.3.1 and A-3.3.3 FAIL. The message omits the field, the problem and the known correction. Point to the message in the recording at 00:08. A still image cannot establish what was spoken. Leave that claim BLOCKED.
 
 When combining reports, match version, case, conditions and rule. Keep attempts together. Resolve conflicting results by replaying the same case. Until then keep the failure or block the decision. Include local rules, exclusions, evidence gaps, totals by status and remaining risk. A reviewer must open each cited item and confirm that it proves the observation.
 

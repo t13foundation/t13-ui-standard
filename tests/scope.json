@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scope": "focused",
   "checks": ["A-3.3.3", "A-3.3.1"],
   "cases": [

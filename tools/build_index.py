@@ -19,6 +19,7 @@ def catalog():
             section = text.split("## " + lang.upper() + "\n", 1)[1].split("\n## ")[0]
             skills[file.parent.name.removeprefix("t13-ui-")] = section.strip()
         data[lang] = dict(docs=chapters, skills=skills)
+    data["measure"] = (ROOT / "tools/measure.js").read_text(encoding="utf-8")
     data["license"] = (ROOT / "LICENSE").read_text(encoding="utf-8")
     return "const catalog = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
 

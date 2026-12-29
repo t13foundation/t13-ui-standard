@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.review import ROOT, export, plan, prepare, reconcile, rules
+from tools.review import NOTES, ROOT, export, plan, prepare, reconcile, rules
 
 
 class ReviewTests(unittest.TestCase):
@@ -28,6 +28,19 @@ class ReviewTests(unittest.TestCase):
         with self.sheet.open("w", newline="") as f:
             csv.writer(f).writerows(self.data)
         return reconcile(self.rows, self.sheet)
+
+    def test_legacy_output_encoding_preserves_verdict(self):
+        import os
+        import subprocess
+        import sys
+
+        self.check()
+        result = subprocess.run(
+            [sys.executable, ROOT / "tools/review.py", "check", ROOT / "tests/scope.json", self.sheet],
+            env=dict(os.environ, PYTHONIOENCODING="cp1252:strict"), capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(b"Structure only", result.stdout)
 
     def test_initially_untested(self):
         self.assertEqual(reconcile(self.rows, self.sheet)["UNTESTED"], 4)
@@ -78,7 +91,7 @@ class ReviewTests(unittest.TestCase):
     def test_coverage(self):
         en, pl = rules("en"), rules("pl")
         self.assertEqual(list(en), list(pl))
-        self.assertEqual(len(en), 132)
+        self.assertEqual(len(en), 152)
         self.assertEqual(sum(k.startswith("A-") for k in en), 55)
         self.assertEqual(sum(k.startswith("UX-") for k in en), 10)
         for key in en:
@@ -90,7 +103,7 @@ class ReviewTests(unittest.TestCase):
     def test_export_is_portable(self):
         target = self.root / "copy"
         export(target)
-        self.assertEqual(len(list(target.iterdir())), 9)
+        self.assertEqual(len(list(target.iterdir())), 10)
         for folder in target.iterdir():
             self.assertEqual((folder / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
             text = (folder / "SKILL.md").read_text()
@@ -107,6 +120,10 @@ class ReviewTests(unittest.TestCase):
         for page in ROOT.rglob("*.md"):
             for link in re.findall(r'\]\(([^)]+)\)', page.read_text()):
                 if link.startswith(("https://", "http://")):
+                    continue
+                if link.startswith("#"):
+                    headings = re.findall(r"^#+ (.+)$", page.read_text(), re.M)
+                    self.assertIn(link[1:], [h.lower().replace(" ", "-") for h in headings])
                     continue
                 dest = (page.parent / link.split("#")[0]).resolve()
                 self.assertTrue(dest.is_relative_to(ROOT) and dest.is_file(), (page, link))
@@ -192,7 +209,7 @@ class ReviewTests(unittest.TestCase):
         for lang in ("en", "pl"):
             full = plan(scope | {"scope": "full"}, lang)
             inspection = plan(scope | {"scope": "inspection"}, lang)
-            self.assertEqual(len(inspection), 2 * 129)
+            self.assertEqual(len(inspection), 2 * 149)
             self.assertEqual(set(inspection), {pair for pair in full if not pair[1].startswith("USE-")})
 
     def test_scope_and_sheet_cannot_lose_matching_case(self):
@@ -215,7 +232,7 @@ class ReviewTests(unittest.TestCase):
     def test_participant_checks_cannot_be_excluded(self):
         self.rows = plan(self.scope | {"checks": ["USE-01"]}, "en")
         pair = next(iter(self.rows))
-        self.data[1:] = [[*pair, "N/A", "Inspect", "Reason: no users", "proof-0.txt", *self.rows[pair]]]
+        self.data[1:] = [[*pair, "N/A", "Inspect", "Reason: no users", "proof-0.txt", *self.rows[pair], *([""] * len(NOTES))]]
         with self.assertRaisesRegex(ValueError, "participants"):
             self.check()
         self.data[1][2] = "BLOCKED"
@@ -246,3 +263,98 @@ class ReviewTests(unittest.TestCase):
             for page in (ROOT / "docs").glob("*/*.md"):
                 copied = folder / "references" / page.relative_to(ROOT / "docs")
                 self.assertEqual(copied.read_bytes(), page.read_bytes())
+
+    def test_anti_patterns_and_critique_are_portable(self):
+        target = self.root / "skills"
+        export(target)
+        self.assertTrue((target / "t13-ui-critique/SKILL.md").is_file())
+        for lang in ("en", "pl"):
+            expected = {f"AP-{i:02}" for i in range(1, 21)}
+            chapter = ROOT / f"docs/{lang}/antipatterns.md"
+            self.assertEqual(set(re.findall(r"^\| (AP-\d+)", chapter.read_text(), re.M)), expected)
+            for skill in target.iterdir():
+                body = (skill / "SKILL.md").read_text()
+                self.assertIn(f"references/{lang}/antipatterns.md", body)
+                for key in re.findall(r"\bAP-\d+", body):
+                    self.assertIn(key, expected)
+            selected = plan(self.scope | {"checks": sorted(expected)}, lang)
+            self.assertEqual(len(selected), 40)
+            self.assertTrue(all(row[3:6] == rules(lang)[key] for (_, key), row in selected.items()))
+
+    def test_partial_anti_pattern_export_leaves_no_folder(self):
+        import shutil
+        from unittest.mock import patch
+
+        shutil.copytree(ROOT / "docs", self.root / "docs")
+        (self.root / "docs/pl/antipatterns.md").unlink()
+        with patch("tools.review.ROOT", self.root):
+            with self.assertRaisesRegex(ValueError, "AP-01"):
+                export(self.root / "bad")
+            self.assertFalse((self.root / "bad").exists())
+
+    def test_scoped_allocation_keeps_all_checks_and_rejects_lost_coverage(self):
+        cases = self.scope["cases"]
+        selected = self.scope["checks"]
+        for broad in ("inspection", "full"):
+            keys = [k for k in rules("pl") if broad == "full" or not k.startswith("USE-")]
+            cases[0]["checks"] = keys[:-1]
+            cases[1]["checks"] = keys[-1:]
+            spec = {"scope": broad, "version": "build-3", "cases": cases}
+            self.assertEqual(len(plan(spec, "pl")), len(keys))
+            cases[1]["checks"] = selected
+            with self.assertRaisesRegex(ValueError, "Unassigned"):
+                plan(spec, "pl")
+        for bad in ([], ["USE-01"], selected * 2):
+            cases[0]["checks"] = bad
+            with self.assertRaises(ValueError):
+                plan(self.scope, "en")
+
+    def test_local_checks_cannot_disappear_or_replace_a_standard_rule(self):
+        local = {"test": "Activate", "expected": "Follows the brand", "proof": "Image pair"}
+        self.scope["local"] = {"LOCAL-BRAND": local}
+        with self.assertRaisesRegex(ValueError, "local"):
+            plan(self.scope, "en")
+        self.scope["checks"].append("LOCAL-BRAND")
+        rows = plan(self.scope, "en")
+        self.assertEqual(rows["form-01", "LOCAL-BRAND"][3:6], list(local.values()))
+        self.assertEqual(rows["form-01", "LOCAL-BRAND"][-1], "1.1.0")
+        self.scope["local"]["UX-01"] = local
+        with self.assertRaisesRegex(ValueError, "local ID"):
+            plan(self.scope, "en")
+
+    def test_multiple_files_notes_and_local_delimiter(self):
+        self.data[1][5] += "\nsecond.txt"
+        self.data[1][-5:] = ["00:08", "Extra effort", "Move", "Repeat", "F1"]
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            self.check()
+        (self.root / "second.txt").write_text("After")
+        for delimiter in (",", ";"):
+            for quoting in (csv.QUOTE_MINIMAL, csv.QUOTE_ALL):
+                with self.sheet.open("w", encoding="utf-8-sig", newline="") as out:
+                    csv.writer(out, delimiter=delimiter, quoting=quoting).writerows(self.data)
+                self.assertEqual(reconcile(self.rows, self.sheet)["PASS"], 4)
+
+    def test_wrong_language_explains_how_to_check_the_plan(self):
+        with self.assertRaisesRegex(ValueError, "--lang"):
+            reconcile(plan(self.scope, "pl"), self.sheet)
+
+    def test_exported_qa_can_plan_without_a_checkout(self):
+        import subprocess
+        import sys
+
+        export(self.root / "standalone")
+        folder = self.root / "standalone/t13-ui-qa"
+        target = self.root / "standalone.csv"
+        subprocess.run([sys.executable, folder / "scripts/review.py", "plan",
+                        ROOT / "tests/scope.json", target], cwd=folder, check=True, capture_output=True)
+        self.assertEqual(reconcile(self.rows, target)["UNTESTED"], 4)
+
+    def test_documented_task_includes_the_saved_outcome(self):
+        for lang in ("en", "pl"):
+            guide = (ROOT / "docs" / lang / "guide.md").read_text()
+            sample, local = [json.loads(block) for block in re.findall(r"```json\n(.*?)\n```", guide, re.S)]
+            rows = plan(sample, lang)
+            self.assertEqual({key for _, key in rows}, {"UX-01", "A-3.3.1", "A-3.3.3"})
+            sample["local"] = local
+            sample["checks"].extend(local)
+            self.assertEqual(len(plan(sample, lang)), 4)

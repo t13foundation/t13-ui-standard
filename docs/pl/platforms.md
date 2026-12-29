@@ -7,6 +7,8 @@ Zapisz urządzenie, wersję systemu, sposób obsługi, ustawienia pisma, język 
 - **Układy w punktach.** Sprawdź [ustawienia dostępności](https://developer.apple.com/design/human-interface-guidelines/accessibility) i [zalecenia dla dotyku](https://developer.apple.com/design/tips/). Użyj systemowych ról pisma. Na telefonie wypróbuj 44 × 44 pt. Porównaj układ zwarty i zwykły, największy tekst dostępności, pogrubienie i zmniejszoną przezroczystość. Sprawdź gest od krawędzi, zamykanie panelu i odczyt cech kontrolki.
 - **Układy zależne od gęstości.** Sprawdź [zalecenia dla celów](https://developer.android.com/guide/topics/ui/accessibility/apps) i [klasy okien](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes). Dla dotyku wypróbuj 48 × 48 dp. Stosuj sp dla tekstu i dp dla układu. Sprawdź właściwe progi okna, w tym 600 i 840 dp, jeśli występują. Śledź wybrany element podczas zmiany dolnego paska na boczny pasek lub wysuwane menu. Sprawdź zaznaczenie i wciśnięcie na każdym tle, treść przy krawędziach oraz systemowy powrót.
 
+- **Okna na komputerze.** Otwórz drugie okno, zmniejsz pierwsze i przełącz okna klawiaturą. Sprawdź, do którego dokumentu trafi skrót, gdzie wróci fokus po zamknięciu okna i czy da się pracować bez myszy. Zapisz aktywne okno, dokument i wynik.
+
 | ID | Próba | Warunek zaliczenia | Dowód |
 |---|---|---|---|
 | NAT-01 | Przejdź kontrolki i uruchom je czytnikiem systemowym oraz inną obsługiwaną metodą. | Słychać nazwy, role, wartości i zmiany w logicznej kolejności. Złożony gest można zastąpić podpisanym działaniem. | Rzeczywisty odczyt, działanie i wynik. |

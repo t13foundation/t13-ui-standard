@@ -18,10 +18,11 @@ Use these starting values when the product has no equivalent. A token is a named
 | ID | Test | Pass when | Evidence |
 |---|---|---|---|
 | TYPE-01 | Inspect rendered fonts for every role. Disable the preferred file. | Each family has a named job. Fallback preserves readable labels and the order of information. | Actual families and fallback capture. |
-| TYPE-02 | Read I l 1, O 0, ąęłż, prices and codes. | Characters can be told apart. Decimal places align in comparisons. No missing glyphs. | Sample in both languages. |
+| TYPE-02 | Read I l 1, O 0, prices, codes and characters used in each supported script. | Characters can be told apart. Decimal places align in comparisons. No missing glyphs. | Sample in each supported language. |
 | TYPE-03 | List computed size, weight, line height and letter spacing by role. | Each combination matches its role. Main instructions never use the smallest note style. Every weight comes from a loaded font. | Role inventory and loaded weights. |
 | TYPE-04 | Read a full paragraph and enlarge headings. | Measure fits the reading profile. No lost last line, clipped accents, hidden units or forced narrow column on wide screens. | Line counts and wraps. |
 | TYPE-05 | Compare both themes at normal size and enlarged. | The same roles remain distinct. Adjust weight or leading only after checking glare, collisions and contrast. | Paired crops and ratios. |
+| TYPE-06 | Load a slow face, then block it. Enlarge text at each limit of the size scale. | Every action stays reachable. Text respects user settings. No shift puts a different action under the pointer. | Before and after metrics, font and target. |
 
 ## Space and shape
 
@@ -35,6 +36,9 @@ Try a 4 px step and an 8 px rhythm. Try 0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 4
 | VIS-04 | Inspect nested arcs, borders and focus outlines. | Edges follow the intended shape. No broken border, collision or clipped ring. Compare independent controls with their own role. | Measured inset, radii and focus crop. |
 | VIS-05 | Remove shadows. Compare hover, pressed, selected, disabled, busy and error states. | Layers remain distinct. Icons keep meaning and stroke. Every state has a visible cue and the correct action. | State strip and layer order. |
 | VIS-06 | Crop each image at both width extremes. Disable images. | The subject stays visible. Text remains legible. Space is reserved and essential facts survive. | Crops and loading sequence. |
+| VIS-07 | Compare each pair of colour roles in every theme and state, including placeholders and selected errors. | Actual layered colours meet applicable thresholds. Inactive controls still explain their state. The focus mark survives both light and dark neighbours. | Worst rendered pairs, ratios and exception basis. |
+| VIS-08 | Compare repeated controls with the same label, then with icons and longer text. | Inner space, icon size, stroke and gap match the recorded role. No icon crowds a letter or shrinks the active area. | Padding, icon bounds and hit map. |
+| VIS-09 | Disable transparency, increase contrast and open layers in sequence. | The active layer and exit stay clear. No background action leaks through. | Layer order and result of a tap. |
 
 ## Layout
 
@@ -47,6 +51,7 @@ Try 4, 8 and 12 columns, outer margins of 16, 24 and 32 px and gaps of 16, 20 an
 | LAY-03 | Tap the edges of adjacent actions, then switch to a mouse. | Active areas match the input profile. They never overlap or trigger a neighbour. Essential actions work without hover. | Hit map and actual recipients. |
 | LAY-04 | Use a long unbroken identifier and doubled labels. | The value can be read or copied in full. Tables scroll locally with headers attached. Menus escape clipped cells. | Full value and open menu. |
 | LAY-05 | Turn on reduced motion and system colours. Increase native text size. | No information relies on motion, custom colour or a fixed font size. Interrupted transitions settle in the right state. | Settings and final state. |
+| LAY-06 | Count columns and measure margins, gaps and spans before and after each change. | They match the chosen grid. Spans plus gaps fit the container with no drift at the final edge. Reading and key order still agree. | Width calculation and edge coordinates. |
 
 ## From a blank page to a measured screen
 
@@ -58,11 +63,3 @@ These are starting choices. First record the product’s values. For each role w
 - **Colour.** Name the canvas, raised surface, text, quiet text, boundary, action, focus, success, warning and error. Define each role per theme. For example, a raised panel in a dark theme can use a lighter surface. Test without its shadow. Keep a separate word or symbol for each outcome.
 - **Grid.** Pair the column counts, margins and gaps above in order from narrow to wide. For a 390 px container with 4 columns, subtract 2 margins of 16 px and 3 gaps of 16 px. Divide the remaining 310 px by 4 to get 77.5 px per column. Change the count when content breaks, even inside a wide page.
 - **Web.** Start with one column at 320 CSS px. Add room as the container grows. Preserve the user's root font size. Test fluid type at both limits and between them, including page zoom and text resizing to 200%. Choose density by input capability and preference. A wide touchscreen still needs large targets.
-
-| ID | Test | Pass when | Evidence |
-|---|---|---|---|
-| TYPE-06 | Load a slow face, then block it. Enlarge text at each limit of the size scale. | Every action stays reachable. Text respects user settings. No shift puts a different action under the pointer. | Before and after metrics, font and target. |
-| VIS-07 | Compare each pair of colour roles in every theme and state, including placeholders and selected errors. | Actual layered colours meet applicable thresholds. Inactive controls still explain their state. The focus mark survives both light and dark neighbours. | Worst rendered pairs, ratios and exception basis. |
-| VIS-08 | Compare repeated controls with the same label, then with icons and longer text. | Inner space, icon size, stroke and gap match the recorded role. No icon crowds a letter or shrinks the active area. | Padding, icon bounds and hit map. |
-| VIS-09 | Disable transparency, increase contrast and open layers in sequence. | The active layer and exit stay clear. No background action leaks through. | Layer order and result of a tap. |
-| LAY-06 | Count columns and measure margins, gaps and spans before and after each change. | They match the chosen grid. Spans plus gaps fit the container with no drift at the final edge. Reading and key order still agree. | Width calculation and edge coordinates. |

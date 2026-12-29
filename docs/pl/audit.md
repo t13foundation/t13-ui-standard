@@ -9,6 +9,8 @@
 7. Określ skutek. Może to być szkoda, blokada zadania, dodatkowa praca lub drobiazg. Wskaż, kogo dotyczy. Oddziel przeszkodę od preferencji. Przy ocenie eksperckiej pokaż konkurujące sygnały, możliwą pomyłkę i najmniejszą poprawkę. Bez kryterium lub obserwacji oznacz uwagę jako sugestię.
 8. Rozlicz wszystkie statusy względem ustalonej liczby prób. Wada, brak wiersza, blokada lub pominięta próba wykluczają odbiór tego zakresu. Użyj UNTESTED dla zaplanowanych prób oczekujących na wykonanie. Powtórzenia licz w obrębie jednej próby. Pusty zbiór niczego nie dowodzi. Po naprawie powtórz wadliwą próbę i podobną poprawną. Zapisz nową wersję i zachowaj pierwotny wynik.
 
+Przy pytaniu o koncepcję wybierz krytykę projektu. Przy problemie wymagającym pomiaru wybierz ocenę wizualną. W trybach inspection i full uwzględnij wszystkie 20 [prób dotyczących antywzorców](antipatterns.md). W podsumowaniu policz wspólną przyczynę raz. Zachowaj wszystkie powiązane wiersze z dowodami.
+
 ## Która zasada ma pierwszeństwo?
 
 Wymagane wyniki obowiązują wszystkie marki. Lokalne systemy mogą dodać próby i zastąpić wartości startowe nazwanymi rolami. Lokalna wartość nie znosi wymogu dostępności, ochrony ani wyniku zadania. Gdy obowiązki są sprzeczne, zapisz oba i wstrzymaj decyzję. Dla wyjątku podaj zakres, powód, właściciela, dowód zastępczy i warunek ponownej oceny. Warunki wyjątków zewnętrznych sprawdź w oryginalnej specyfikacji.
@@ -30,15 +32,21 @@ Fokus wskazuje, gdzie zadziała następny klawisz. Próg układu to szerokość,
 ## Ustal zasady przed liczeniem
 
 - Wymagania zewnętrzne mają własne warunki. A- obejmuje stronę lub oznaczoną adaptację natywną. NAT dotyczy widoków natywnych. Zapisz datę i źródło. Dla każdego zadania przypisz próby do rzeczywistych widoków, ról i stanów. Zapisz powody wyłączeń.
-- Sprawdź każdą obsługiwaną wartość. Łącz warunki, które wpływają na siebie, np. język × szerokość, motyw × stan i rola × działanie. Sprawdź PL przy 320 px CSS, nawet jeśli EN działa. Połącz takie same warunki tylko z dowodem zgodności kodu i danych. Wypisz niesprawdzone połączenia. Suma ocen wybranych fragmentów nadal dotyczy tylko tych fragmentów.
+- Sprawdź każdą obsługiwaną wartość. Łącz warunki, które wpływają na siebie, np. język × szerokość, motyw × stan i rola × działanie. Przy 320 px CSS sprawdź każdy obsługiwany język. W układach od prawej do lewej sprawdź kolejność czytania, kierunek nawigacji i liczby w tekście. Połącz takie same warunki tylko z dowodem zgodności kodu i danych. Wypisz niesprawdzone połączenia. Suma ocen wybranych fragmentów nadal dotyczy tylko tych fragmentów.
 - W ocenie eksperckiej oddziel 3 próby USE. Jeśli w pełnej ocenie potrzeba ludzi lub odczytu głosowego, brak dowodu oznacza BLOCKED. Nie zgaduj wyniku. Pominięty ekran pozostaje UNTESTED.
 - Brak wymaganego wyniku może zablokować odbiór. Wartość początkowa jest wskazówką do czasu przyjęcia jej przez produkt. Prostokątny panel z okrągłym przyciskiem przechodzi próbę kształtu, jeśli oba elementy odpowiadają rolom i mieści się obrys. Osobno sprawdź wymagania produktu. Złamanie uzgodnionej reguły zgłoś nawet po zaliczeniu wszystkich prób wspólnych.
+
+## Oceń każdą część zadania
+
+Jeśli zasada obejmuje kilka kontrolek, sprawdź każdą właściwą osobno. Na przykład w UI-06 przejdź osobno zakładki i zmianę strony. Nie zaliczaj obu na podstawie jednej. Sprawdź, czy odmowa lub anulowanie są równie zrozumiałe jak zgoda. Wypróbuj wolne połączenie. Zapisz czas do pierwszej możliwej czynności i porównaj go z celem produktu.
+
+Przy ocenie stylu nazwij widoczną cechę i skutek dla zadania lub zamierzonego wrażenia. Samo stwierdzenie „pasuje do marki” nie wystarcza. Przykład AP-16 obejmuje plakat, na którym przejście od dnia do nocy odpowiada kolejności koncertów. Po zastąpieniu gradientu jednolitym tłem znika wskazówka o porze. Godziny muszą pozostać czytelne również bez koloru. Jeśli obie wersje działają i różnią się tylko nastrojem, opisz wybór jako sugestię.
 
 ## Przekaż wynik
 
 Przeznacz jeden wiersz na przypadek i zasadę. Podaj wersję, warunki, czynność, oczekiwanie, obserwację, status, plik dowodowy i dokładne miejsce w pliku. Dodaj skutek, poprawkę i powtórkę. Przy N/A wyjaśnij, jakiego warunku brakuje i jak to sprawdzono. Przy BLOCKED opisz próbę i brakujący dowód. Nie powielaj jednej obserwacji w całej grupie.
 
-Przykład. W PL przy 390 px wyślij pusty formularz klawiaturą. Oczekujesz nazwy pola i zakresu. Pojawia się tylko „Błąd”. Wpisz FAIL przy A-3.3.3. Wskaż komunikat w nagraniu w chwili 00:08. Na zdjęciu nie słychać czytnika. Bez dowodu odczytu wpisz dla tej części BLOCKED.
+Przykład. W PL przy 390 px wyślij pusty formularz klawiaturą. Oczekujesz nazwy pola i zakresu. Pojawia się tylko „Błąd”. Wpisz FAIL przy A-3.3.1 i A-3.3.3. Brakuje nazwy pola, opisu błędu i znanego sposobu poprawy. Wskaż komunikat w nagraniu w chwili 00:08. Na zdjęciu nie słychać czytnika. Bez dowodu odczytu wpisz dla tej części BLOCKED.
 
 Łącząc raporty, porównaj wersję, przypadek, warunki i zasadę. Zachowaj powtórzenia razem. Przy sprzecznych wynikach ponów ten sam przypadek. Do tego czasu utrzymaj wadę lub wstrzymaj decyzję. Uwzględnij zasady lokalne, wyłączenia, braki dowodów, liczby według statusu i pozostałe ryzyko. Osoba oceniająca musi otworzyć każdy wskazany materiał i sprawdzić, czy potwierdza obserwację.
 

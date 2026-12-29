@@ -4,7 +4,8 @@ const content = $("content");
 const nav = $("navigation");
 const query = $("query");
 const menu = $("menu");
-let lang, route, chapters, skills, rules;
+let lang, route, chapters, skills, rules, announcement;
+const searchText = new Map();
 const t = (en, pl) => lang === "pl" ? pl : en;
 const escapeText = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const href = (path, code = lang) => "#" + code + "/" + path;
@@ -17,6 +18,7 @@ const pages = {
   audit: ["Review method", "Metoda oceny"],
   guide: ["Review sheet", "Arkusz oceny"],
   install: ["Installation", "Instalacja"],
+  antipatterns: ["Anti-patterns", "Antywzorce"],
   principles: ["Usability", "Użyteczność"],
   foundations: ["Visual design", "Wygląd i układ"],
   components: ["Components", "Komponenty"],
@@ -26,13 +28,14 @@ const pages = {
 };
 const names = {
   design: ["Design a task", "Projektowanie", "Plan the path, decisions and states before building.", "Zaplanuj, co użytkownik zobaczy i jakie decyzje podejmie.", "M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M4 20h15", "principles foundations patterns platforms"],
-  implementation: ["Implement a design", "Wdrożenie", "Turn the design into a working flow with shared components.", "Połącz gotowe elementy w działającą całość.", "M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18", "components foundations patterns accessibility platforms"],
+  critique: ["Design critique", "Krytyka projektu", "Compare directions and decide what to preserve or change.", "Porównaj pomysły i ustal, co warto zachować lub zmienić.", "M3 4h18v13H8l-5 4zM7 9h10M7 13h6", "antipatterns principles foundations"],
+  implementation: ["Implement a design", "Wdrożenie", "Turn the design into a working flow with shared components.", "Połącz gotowe elementy w działającą całość.", "M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18", "components foundations patterns accessibility platforms principles"],
   qa: ["Review the interface", "Ocena całego interfejsu", "Plan the scope, combine evidence and decide what still needs work.", "Ustal zakres, zbierz dowody i wskaż, co wymaga poprawy.", "M8 5H4v16h16V5h-4M8 3h8v4H8zM8 14l3 3 6-6", "principles foundations components patterns accessibility platforms"],
-  "visual-qa": ["Visual quality", "Jakość wizualna", "Typography, alignment, colour, spacing and shape", "Typografia, wyrównanie, kolory, odstępy i kształty", "M3 4h18v16H3zM3 9h18M10 9v11", "foundations accessibility patterns"],
+  "visual-qa": ["Visual quality", "Jakość wizualna", "Typography, alignment, colour, spacing and shape", "Typografia, wyrównanie, kolory, odstępy i kształty", "M3 4h18v16H3zM3 9h18M10 9v11", "foundations accessibility patterns principles"],
   "usability-qa": ["Usability", "Użyteczność", "Decisions, mistakes, recovery and effort", "Decyzje, pomyłki, powrót do zadania i nakład pracy", "M5 7a2 2 0 1 1 0-4 2 2 0 1 1 0 4M5 7v5q0 7 7 7h8m-4-4 4 4-4 4M5 13q0-5 5-5h10", "principles patterns"],
   "accessibility-qa": ["Accessibility", "Dostępność", "Keyboard, spoken feedback, contrast and focus", "Klawiatura, odczyt głosowy, kontrast i fokus", "M12 6a2 2 0 1 1 0-4 2 2 0 1 1 0 4M3 8q9 3 18 0M12 10v4m-5 8 5-8 5 8", "accessibility platforms components foundations"],
   "responsive-qa": ["Responsive layout", "Responsywność", "Windows, panels, text scaling and touch", "Okna, panele, powiększanie tekstu i dotyk", "M11 18H3V4h18v4M14 9h7v12h-7zM6 21h5", "foundations platforms accessibility"],
-  "content-qa": ["Content", "Treść i język", "Labels, errors, translations and numbers", "Etykiety, błędy, tłumaczenia i zapis liczb", "M4 5h16M4 10h11M4 15h16M4 20h8", "patterns accessibility"],
+  "content-qa": ["Content", "Treść i język", "Labels, errors, translations and numbers", "Etykiety, błędy, tłumaczenia i zapis liczb", "M4 5h16M4 10h11M4 15h16M4 20h8", "patterns accessibility principles"],
   "system-qa": ["Design system", "Spójność systemu", "Shared styles, components and local exceptions", "Wspólne style, komponenty i lokalne wyjątki", "M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5", "patterns components foundations"]
 };
 const title = page => page === "license" ? t("License","Licencja") : t(...(pages[page] || names[page]));
@@ -49,17 +52,19 @@ const inline = source => escapeText(source)
   .replace(/`([^`]+)`/g, "<code>$1</code>")
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_,label,path) => {
     if (path.startsWith("https://")) return `<a href="${path}">${label}</a>`;
-    if (path.endsWith("measure.js")) return `<a href="https://github.com/t13foundation/t13-ui-standard/blob/v1.0.0/tools/measure.js">${label}</a>`;
+    if (path.endsWith("measure.js")) return `<a download="measure.js" href="data:text/javascript;charset=utf-8,${encodeURIComponent(catalog.measure)}">${label}</a>`;
     const topic = path.split("/").pop().split(".")[0];
     return `<a href="${href(topic)}">${label}</a>`;
   });
 function rule([id, test, expected, proof], expanded = false) {
   const prompt = test.replace(/^\[(AA?)\]\([^)]+\) /, "");
-  const url = test.match(/\((https:[^)]+)\)/)?.[1];
+  const url = test.match(/^\[AA?\]\((https:[^)]+)\) /)?.[1];
   const source = url ? `<p><a href="${url}">${t("Source criterion","Treść kryterium")} · ${test.slice(1,test.indexOf("]"))}</a></p>` : "";
+  const section=rules.find(r=>r.data[0]===id).chapter;
+  const permalink=`<p><a href="${href(section)}/${id}">${title(section)} · ${id}</a></p>`;
   return `<details id="${id}" ${expanded ? "open" : ""}><summary><span class="id">${id}</span><span>${inline(prompt)}</span></summary>
     <p><b>${t("Pass when","Warunek zaliczenia")}</b>${inline(expected)}</p>
-    <p><b>${t("Evidence","Dowód")}</b>${inline(proof)}</p>${source}</details>`;
+    <p><b>${t("Evidence","Dowód")}</b>${inline(proof)}</p>${source}${permalink}</details>`;
 }
 const cells = line => line.split("|").slice(1,-1).map(s => s.trim());
 function renderText(text) {
@@ -81,7 +86,7 @@ function renderText(text) {
       do { html += "<li>"+inline(lines[i++].replace(pattern, ""))+"</li>"; } while (pattern.test(lines[i]));
       i--;
       html += ordered ? "</ol>" : "</ul>";
-    } else html += '<div class="prose"><p>'+inline(line)+'</p></div>';
+    } else html += '<p>'+inline(line)+'</p>';
   }
   return html;
 }
@@ -105,6 +110,7 @@ function scale() {
 }
 const goals = {
   design: ["Design the path from an empty form to a saved record. Show how to recover from one error.", "Zaprojektuj drogę od pustego formularza do zapisanego wpisu. Pokaż, jak poprawić jeden błąd."],
+  critique: ["Does the large date on this event page help people pick a performance? Compare two treatments and preserve the character of the poster.", "Czy duża data na stronie wydarzenia pomaga wybrać spektakl? Porównaj dwa warianty i zachowaj charakter plakatu."],
   implementation: ["Implement the approved form. Keep valid values after an error and check the saved result after reopening.", "Wdróż uzgodniony formularz. Zachowaj poprawne dane po błędzie i sprawdź zapis po ponownym otwarciu."],
   qa: ["Review saving a record from start to finish. Include retry and return. Separate confirmed failures from missing evidence.", "Oceń cały proces zapisu wpisu, w tym ponowienie i powrót. Oddziel potwierdzone błędy od brakujących dowodów."],
   "visual-qa": ["Check the hierarchy, label spacing and text contrast in the form. Give actual measurements.", "Sprawdź hierarchię, odstępy etykiet i kontrast tekstu w formularzu. Podaj pomiary."],
@@ -115,6 +121,7 @@ const goals = {
   "system-qa": ["Trace the field gap to its definition. Compare both themes with the product’s spacing scale.", "Znajdź źródło odstępu między polami. Porównaj oba motywy ze skalą odstępów produktu."]
 };
 const reasons = {
+  antipatterns: ["Compare what the design gains and loses when you change one thing. Keep choices that serve the experience.", "Zmień jeden element i sprawdź, co projekt zyskuje, a co traci. Zachowaj to, co służy odbiorcy."],
   principles: ["A person can finish slowly or by accident. Separate the outcome, effort and experience.", "Zadanie można ukończyć powoli albo przypadkiem. Oddziel wynik, wysiłek i odczucia."],
   foundations: ["Spacing tells us what belongs together. Type and colour guide the eye. Compare measured relationships with the intended order.", "Odstęp sugeruje, co do siebie należy. Pismo i kolor kierują wzrokiem. Porównaj pomiary z zamierzoną kolejnością."],
   components: ["The same control can work with a mouse and fail with a keyboard. Test each state where people actually see it.", "Ta sama kontrolka może działać pod myszą i zawodzić przy obsłudze klawiaturą. Sprawdź każdy stan w miejscu użycia."],
@@ -122,13 +129,13 @@ const reasons = {
   accessibility: ["Follow the task from start to finish. A visible change may be silent to a screen reader.", "Przejdź zadanie od początku do końca. Zmiana widoczna na ekranie może pozostać niezauważona przez czytnik."],
   platforms: ["The operating system controls text size, navigation and gestures. Test where the app meets the system.", "System steruje rozmiarem pisma, nawigacją i gestami. Sprawdź, jak aplikacja z nim współpracuje."]
 };
-function page() {
+function page(route) {
   if (route === "map") return heading(t("Skill map","Mapa skilli"),t("Choose what you want the agent to do. Each skill includes instructions and the checks you can use to verify the result.","Wybierz zadanie dla agenta. Przy każdym skillu znajdziesz instrukcję i listę zasad, według których sprawdzisz wynik.")) +
-    '<div class="tree">'+row("design")+row("implementation")+row("qa","root")+'<div class="branch">'+Object.keys(names).slice(3).map(k=>row(k)).join("")+"</div></div>";
+    '<div class="tree">'+row("design")+row("critique")+row("implementation")+row("qa","root")+'<div class="branch">'+Object.keys(names).filter(k=>k.endsWith("-qa")).map(k=>row(k)).join("")+"</div></div>";
   if (route === "scale") return scale();
   if (route === "install") return heading(title(route)) +
     `<div class="prose"><ol>
-    <li><a href="https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-skills-1.0.0.zip">${t("Download the nine skills","Pobierz dziewięć skilli")} (ZIP)</a>. ${t("Unpack the archive.","Rozpakuj archiwum.")}</li>
+    <li><a href="https://github.com/t13foundation/t13-ui-standard/releases">${t("Check available releases","Sprawdź dostępne wydania")}</a>. ${t("Use a matching 1.1.0 skills archive or export a local copy below.","Rozpakuj archiwum skilli 1.1.0 lub skorzystaj z lokalnej kopii według instrukcji poniżej.")}</li>
     <li>${t("Copy each selected folder into your agent’s skills directory. Keep SKILL.md, references, scripts if present and LICENSE together.","Skopiuj całe foldery wybranych skilli do katalogu skilli agenta. Zachowaj pliki SKILL.md i LICENSE, folder references oraz folder scripts, jeśli jest w zestawie.")}</li>
     <li>${t("Open a new conversation and use the exact name from the","Otwórz nową rozmowę i użyj dokładnej nazwy z sekcji")} ${link("map")}.</li></ol>
     <h2>${t("From a local copy","Z kopii lokalnej")}</h2><p>${t("From the repository folder, choose a new destination.","W katalogu repozytorium wskaż nowy folder docelowy.")}</p><pre>python3 tools/review.py export ../t13-ui-skills</pre></div>`;
@@ -137,7 +144,7 @@ function page() {
     const prompt=t(...goals[route]);
     return heading(title(route))+
       `<div class="codebar"><p id="skill"><code>${key}</code> ${prompt}</p><button id="copy">${t("Copy prompt","Kopiuj polecenie")}</button></div>
-      <h2>${t("Relevant checklists","Powiązane listy kontrolne")}</h2><div class="actions">${names[route][5].split(" ").map(k=>link(k)).join("")}</div>
+      <h2>${t("Relevant checklists","Powiązane listy kontrolne")}</h2><div class="actions">${[...new Set([...names[route][5].split(" "),"antipatterns"])].map(k=>link(k)).join("")}</div>
       <h2>${t("Agent instructions","Instrukcja dla agenta")}</h2>
       <div class="prose">${renderText(skills[route])}</div>
       <div class="actions">${link("map")}${link("why")}${link("audit")}${link("guide")}</div>`;
@@ -147,7 +154,9 @@ function page() {
   const doc = chapters[route];
   const count = rules.filter(r=>r.chapter===route).length;
   const body = renderText(doc);
-  return heading(title(route), count ? t(...reasons[route]) : "") +
+  const jump = count && body.indexOf("<details ") > 800
+    ? `<button id="jump">${t("Jump to checks","Przejdź do prób")} (${count})</button>` : "";
+  return heading(title(route), count ? t(...reasons[route]) : "") + jump +
     '<div class="prose">'+(count ? body.replace("<details ",checkControls()+"<details ") : body)+'</div>';
 }
 function closeMenu() {
@@ -159,26 +168,28 @@ function typeset() {
   while (walker.nextNode()) {
     const node = walker.currentNode;
     if (node.parentElement.closest("code,pre,.id,.prose[lang=en]")) continue;
-    if (lang === "pl") node.data = node.data.replace(/(^|\s)([aiouwz]) (?=\S)/gi,"$1$2\u00a0");
-    node.data = node.data.replace(/(\d) (px|dp|pt|sp|rem)\b/g,"$1\u00a0$2");
+    if (lang === "pl") node.data = node.data.replace(/(?<![^\s(„«“])([aiouwz]) (?=\S)/gi,"$1\u00a0");
+    node.data = node.data.replace(/(\d) (px|dp|pt|sp|rem|em|ch|s|ms)\b/g,"$1\u00a0$2");
   }
 }
 history.scrollRestoration = "manual";
 function navigate(initial = false, saved = null) {
-  const [code,path] = location.hash.slice(1).split("/");
+  const [code,path,anchor] = location.hash.slice(1).split("/");
   lang = ["en","pl"].includes(code) ? code : navigator.language.startsWith("pl") ? "pl" : "en";
   route = path === "license" || Object.hasOwn(pages,path) || Object.hasOwn(names,path) ? path : "map";
   ({docs:chapters,skills}=catalog[lang]);
   rules = Object.entries(chapters).flatMap(([chapter,text])=>text.split("\n").filter(l=>/^\| [A-Z]+-\d/.test(l)).map(line=>({chapter,data:cells(line)})));
+  const currentRule = rules.find(r=>r.chapter===route && r.data[0]===anchor);
   document.documentElement.lang = lang;
   document.title = title(route)+" · T13 UI Standard";
   $("skip").textContent=t("Skip to content","Przejdź do treści");
   $("brand").href=href("map");
   for (const code of ["pl","en"]) {
-    $(code).href=href(route,code);
+    $(code).href=href(route,code)+(currentRule ? "/"+anchor : "");
     $(code).removeAttribute("aria-current");
   }
   $(lang).setAttribute("aria-current","true");
+  clearTimeout(announcement);
   $("status").textContent="";
   query.value="";
   query.placeholder=t("Search","Szukaj");
@@ -194,9 +205,9 @@ function navigate(initial = false, saved = null) {
   ];
   nav.innerHTML=items.slice(0,6).map((k,i)=>link(k,"",icon(symbols[i]))).join("")+
     `<h2>${t("Checklists","Listy kontrolne")} · ${rules.length}</h2>`+items.slice(6).map(k=>link(k,rules.filter(r=>r.chapter===k).length)).join("")+
-    `<footer>v1.0.0 · <a href="${href("license")}">MITNC-1.1</a></footer>`;
+    `<footer>v1.1.0 · <a href="${href("license")}">MITNC-1.1</a></footer>`;
   closeMenu();
-  content.innerHTML=page();
+  content.innerHTML=page(route);
   typeset();
   if (saved?.term) {
     query.value=saved.term;
@@ -206,7 +217,12 @@ function navigate(initial = false, saved = null) {
     const item=$(id);
     if (item?.tagName==="DETAILS") item.open=true;
   }
-  if (!initial) {
+  if (currentRule && !saved?.term) {
+    const item=$(anchor);
+    item.open=true;
+    item.querySelector("summary").focus({preventScroll:true});
+    item.scrollIntoView({block:"start"});
+  } else if (!initial) {
     const last=[...content.querySelectorAll("a")].find(el=>el.hash===saved?.link);
     (last || content).focus({preventScroll:true});
     window.scrollTo(0,saved?.y || 0);
@@ -214,10 +230,25 @@ function navigate(initial = false, saved = null) {
 }
 function search() {
   const term=query.value.trim().toLowerCase();
-  if (!term) { navigate(true); return; }
+  if (!term) {
+    navigate(true);
+    query.focus();
+    $("status").textContent=t("Search cleared","Wyczyszczono wyszukiwanie");
+    return;
+  }
   closeMenu();
   const matches = text => text.toLowerCase().replaceAll("\u00a0"," ").includes(term);
-  const docs = Object.keys(pages).filter(k=>matches(title(k))||matches((chapters[k]||"").split("\n").filter(l=>!l.startsWith("|")).join(" ")));
+  if (!searchText.has(lang)) {
+    const index = {};
+    for (const key of [...Object.keys(pages), "license"]) {
+      const fragment=document.createElement("template");
+      fragment.innerHTML=page(key);
+      fragment.content.querySelectorAll("details,.actions,button").forEach(node=>node.remove());
+      index[key]=fragment.content.textContent;
+    }
+    searchText.set(lang,index);
+  }
+  const docs=Object.entries(searchText.get(lang)).filter(([key,text])=>matches(title(key))||matches(text)).map(([key])=>key);
   const found = Object.keys(skills).filter(k=>matches("t13-ui-"+k+" "+title(k)+" "+t(names[k][2],names[k][3])+" "+skills[k]));
   const exact=rules.find(r=>r.data[0].toLowerCase()===term);
   const results=exact ? [exact] : rules.filter(r=>matches(r.data.join(" ")));
@@ -225,10 +256,12 @@ function search() {
   const count=docs.length+found.length+results.length;
   nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
   const label=t("Results","Wyniki")+" · "+count;
-  $("status").textContent=label;
+  clearTimeout(announcement);
+  announcement=setTimeout(()=>{ $("status").textContent=label; }, 300);
   content.innerHTML=heading(label)+
     (count ? "" : `<p class="lead">${t("Try a shorter phrase or an ID such as VIS-02.","Wpisz krótszą frazę lub numer, np. VIS-02.")}</p>`)+
-    '<div class="actions">'+docs.map(k=>link(k)).join("")+"</div>"+found.map(k=>row(k)).join("")+
+    (docs.length ? '<div class="actions">'+docs.map(k=>link(k)).join("")+"</div>" : "")+
+    found.map(k=>row(k)).join("")+
     (results.length ? checkControls() : "")+results.map(r=>rule(r.data,results.length===1)).join("");
   typeset();
 }
@@ -258,8 +291,15 @@ document.addEventListener("click",async event=>{
       history.replaceState(previous,"");
       history.pushState(null,"",a.hash);
     }
-    const translated=translate ? {...previous,link:null,term:rules.some(r=>r.data[0]===query.value.trim().toUpperCase()) ? query.value : ""} : null;
+    const prefix=query.value.trim().toUpperCase();
+    const byId=prefix.includes("-") && rules.some(r=>r.data[0].startsWith(prefix));
+    const translated=translate ? {...previous,link:null,term:byId ? query.value : ""} : null;
     navigate(false,translated);
+  }
+  if (target.id==="jump") {
+    const start=$("expand");
+    start?.focus({preventScroll:true});
+    start?.scrollIntoView({block:"center"});
   }
   if (target.id==="expand" || target.id==="collapse") {
     content.querySelectorAll("details").forEach(d=>d.open=target.id==="expand");

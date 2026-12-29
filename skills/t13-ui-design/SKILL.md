@@ -15,9 +15,9 @@ Design a first screen, task or redesign around a user outcome.
 4. Choose a product profile. Assign type, colour, gaps, grid and corners to named roles. Map base values to roles and add a component alias only for independent changes. Adapt to wide and native views using the platform checklist.
 5. Deliver annotated states, rejected alternatives with reasons and rule IDs with measurable outcomes. Leave live behaviour UNTESTED until observed. Stop at design unless asked to build.
 
-Apply UX-08 to the entire surface, including navigation. Hide captions above titles, repeated instructions and decorative marks. If nothing useful disappears, omit them. Align repeated edges and gaps across neighbouring views.
+Apply UX-08 across the view, including navigation. Start without habitual embellishments. For a disputed AP choice, show what a quieter or bolder variant changes for this audience. Preserve deliberate expression. Align repeated edges and gaps across neighbouring views.
 
-[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
+[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Patterns](../../docs/en/patterns.md) · [Platforms](../../docs/en/platforms.md) · [Anti-patterns](../../docs/en/antipatterns.md)
 
 ## PL
 
@@ -29,6 +29,6 @@ Zaprojektuj pierwszy ekran, zadanie lub zmianę interfejsu wokół celu użytkow
 4. Wybierz profil produktu. Nazwij role tekstu, koloru, odstępów, siatki i narożników. Powiąż wartości bazowe z rolami. Dodaj alias komponentu tylko dla niezależnych zmian. Dostosuj projekt do szerokich i natywnych widoków z listą dla platformy.
 5. Przekaż opisane stany, powody odrzucenia innych rozwiązań i identyfikatory zasad z mierzalnymi wynikami. Oznacz niesprawdzone działanie jako UNTESTED. Bez zlecenia wdrożenia zakończ na projekcie.
 
-Zastosuj UX-08 do całego widoku, także nawigacji. Zasłoń nadtytuły, powtórzone instrukcje i ozdobniki. Jeśli nie znika nic potrzebnego, pomiń je. Wyrównaj powtarzalne krawędzie i odstępy na sąsiednich ekranach.
+Zastosuj UX-08 do całego widoku, także nawigacji. Zacznij bez odruchowych ozdobników. Przy spornej decyzji AP pokaż, co spokojniejszy lub odważniejszy wariant zmienia dla odbiorcy. Zachowaj celową ekspresję. Wyrównaj powtarzalne krawędzie i odstępy na sąsiednich ekranach.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)
+[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Wzorce](../../docs/pl/patterns.md) · [Platformy](../../docs/pl/platforms.md) · [Antywzorce](../../docs/pl/antipatterns.md)

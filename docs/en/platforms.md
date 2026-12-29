@@ -7,6 +7,8 @@ Record device, system version, input, font setting, locale, theme, assistive too
 - **Point layouts.** Check [system accessibility settings](https://developer.apple.com/design/human-interface-guidelines/accessibility) and [touch guidance](https://developer.apple.com/design/tips/). Use system text roles. Try 44 × 44 pt on a phone. Compare compact and regular layouts, largest accessibility text, bold text and reduced transparency. Test the edge swipe, sheet dismissal and spoken traits.
 - **Density-based layouts.** Check [target guidance](https://developer.android.com/guide/topics/ui/accessibility/apps) and [window classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes). Try 48 × 48 dp for touch. Use sp for text and dp for layout. Test the relevant window boundaries, including 600 and 840 dp where used. Follow a selected item from a bottom bar to a rail or drawer. Check selected and pressed overlays on every surface, edge-to-edge content and system back.
 
+- **Desktop windows.** Open another window, shrink the first and switch by keyboard. Check which document receives a shortcut, where focus returns after closing and whether the task works without a mouse. Record the active window, document and result.
+
 | ID | Test | Pass when | Evidence |
 |---|---|---|---|
 | NAT-01 | Traverse and activate controls with the system reader and supported alternative input. | Names, roles, values, order and changes are spoken. A labelled action replaces complex gestures. | Actual speech, input and resulting state. |

@@ -4,25 +4,28 @@
 
 **PL** | [EN](README.md)
 
-Dziewięć skilli i 132 próby do projektowania, wdrażania i oceny interfejsów. Zachowaj styl swojego produktu. Za pomocą wspólnych pytań sprawdzisz, czy użytkownicy mogą wykonać zadanie.
+Dziesięć skilli i 152 próby do projektowania, wdrażania i oceny interfejsów. Zachowaj styl swojego produktu. Za pomocą wspólnych pytań sprawdzisz, czy użytkownicy mogą wykonać zadanie.
 
-**[Pobierz skille](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-skills-1.0.0.zip)** · [Przewodnik offline](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-standard-1.0.0.html) · [Listy kontrolne (CSV, ZIP)](https://github.com/t13foundation/t13-ui-standard/releases/download/v1.0.0/t13-ui-checklists-1.0.0.zip)
+[Mapa skilli](#wybierz-skill) · [Antywzorce](docs/pl/antipatterns.md) · [Wydania](https://github.com/t13foundation/t13-ui-standard/releases)
+
+Zacznij od jednego zadania. Projektuj z `t13-ui-design`, porównuj pomysły z `t13-ui-critique`, wdrażaj z `t13-ui-implementation`, a odbiór zaplanuj z `t13-ui-qa`. Agent może sprawdzić dostępne widoki i pliki. Do oceny zachowania potrzebuje działającego interfejsu. Do potwierdzenia odczytu potrzebny jest czytnik, do prób sprzętowych urządzenie, a do pomiarów USE uczestnicy. Brak dowodu pozostaje widoczny.
 
 ## Instalacja
 
-1. Rozpakuj archiwum ze skillami. Skopiuj wybrane foldery do katalogu skilli agenta. Zachowaj ich pełną zawartość, w tym materiały, ewentualne skrypty i licencję.
-2. Otwórz nową rozmowę i użyj dokładnej nazwy skilla. Każdy wyeksportowany folder działa samodzielnie.
-3. Otwórz pobrany przewodnik lub plik [index.html](index.html) w lokalnej kopii repozytorium. Możesz wyszukać temat lub numer zasady, porównać wymiary i sprawdzić, z jakich list korzysta dany skill.
-
-Aby przygotować przenośne foldery z repozytorium, użyj `python3` w wersji 3.10 lub nowszej. Wybierz nowy folder docelowy. Pliki źródłowe korzystają ze wspólnej dokumentacji, dlatego zainstaluj wyeksportowane kopie.
+Dla wersji 1.1.0 przygotuj foldery z tej kopii repozytorium. Użyj narzędzia python3 w wersji 3.10 lub nowszej i wybierz nowy folder docelowy. Jeśli korzystasz z archiwum wydania, sprawdź zgodność wersji. Archiwum zawiera już przenośne foldery.
 
 ```sh
 python3 tools/review.py export ../t13-ui-skills
 ```
 
+1. Skopiuj potrzebne foldery z eksportu do katalogu skilli agenta. Zachowaj materiały, skrypty i licencję. Foldery źródłowe korzystają ze wspólnej dokumentacji i nie działają pojedynczo.
+2. Otwórz nową rozmowę i użyj dokładnej nazwy skilla. Wybierz jeden do konkretnego pytania.
+3. Otwórz lokalnie [index.html](index.html), aby przejrzeć przewodnik, wyszukać zasadę po numerze i porównać wymiary.
+
 ## Wybierz skill
 
 - [t13-ui-design](skills/t13-ui-design/SKILL.md) pomaga zaplanować zadanie, stany i role wizualne.
+- [t13-ui-critique](skills/t13-ui-critique/SKILL.md) porównuje kierunki wizualne i wskazuje, co zachować, zmienić lub sprawdzić.
 - [t13-ui-implementation](skills/t13-ui-implementation/SKILL.md) wdraża uzgodniony projekt i sprawdza jego działanie.
 - [t13-ui-qa](skills/t13-ui-qa/SKILL.md) planuje ocenę i łączy wyniki. Do węższego zadania wybierz specjalizację.
   - [Jakość wizualna](skills/t13-ui-visual-qa/SKILL.md)
@@ -32,6 +35,8 @@ python3 tools/review.py export ../t13-ui-skills
   - [Treść i język](skills/t13-ui-content-qa/SKILL.md)
   - [Spójność systemu](skills/t13-ui-system-qa/SKILL.md)
 
+> Użyj t13-ui-critique na stronie wydarzenia. Czy ogromna data pomaga odnaleźć właściwy spektakl? Porównaj dwa warianty. Zachowaj charakter plakatu.
+
 > Użyj t13-ui-qa do oceny zapisu adresu w mojej aplikacji. Sprawdź puste pole, popraw je i ponownie otwórz zapisany wpis. Podaj kroki, obserwacje i dowody dla każdej próby. Pozostaw aplikację bez zmian.
 
 ## Skorzystaj z list kontrolnych
@@ -40,6 +45,7 @@ Przeczytaj, [dlaczego sprawdzamy te zasady](docs/pl/why.md). Wybierz [metodę oc
 
 | Rozdział | Liczba prób |
 |---|---:|
+| [Antywzorce i świadome wyjątki](docs/pl/antipatterns.md) | 20 |
 | [Użyteczność i badania z udziałem ludzi](docs/pl/principles.md) | 13 |
 | [Pismo, kolor, odstępy, kształt i układ](docs/pl/foundations.md) | 21 |
 | [Komponenty i ich stany](docs/pl/components.md) | 20 |
@@ -57,6 +63,8 @@ Aktualizuj oba języki razem. Zachowaj identyfikatory, podaj przypadek poprawny 
 python3 tools/build_index.py
 python3 -m unittest discover -s tests -v
 ```
+
+Opcjonalna próba przeglądarkowa wymaga środowiska Python z pakietem Playwright i jego przeglądarką Chromium. Uruchom `python3 tests/browser.py`.
 
 ## Licencja
 

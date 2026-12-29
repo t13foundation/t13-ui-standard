@@ -7,11 +7,11 @@ description: "Review typography, hierarchy, alignment, spacing, colour and contr
 
 ## EN
 
-Review typography, hierarchy, alignment, spacing, colour and contrast. Use the task language. Read the review procedure first, then the linked checklists. Confirm the local profile and scope before testing.
+Review typography, hierarchy, alignment, spacing, colour and contrast. Use the task language. Read the procedure in the task language. Open only chapters needed for the checks below. Confirm the local profile and scope before testing.
 
-Apply UX-08 to the entire surface, including navigation. Hide captions above titles, repeated instructions and decorative marks. If nothing useful disappears, report the redundant item. Compare repeated edges and gaps across neighbouring views.
+Compare repeated edges and gaps across views. Apply UX-08 and the relevant checks from AP-06 to AP-20. Test deliberate asymmetry against the intended reading order before reporting a misalignment. Keep preference separate from measured harm.
 
-[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
+[Review procedure](../../docs/en/audit.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Anti-patterns](../../docs/en/antipatterns.md)
 
 Start with a greyscale view before reading the intended order. Record size, weight, contrast and position. Restore colour. Check TYPE, VIS, SYS-02 and A-1.4.1, A-1.4.3 and A-1.4.11. Separate expert predictions from observations of people.
 
@@ -23,11 +23,11 @@ For a web measurement, evaluate the [optional function](../../tools/measure.js) 
 
 ## PL
 
-Oceń typografię, hierarchię, wyrównanie, odstępy, kolor i kontrast. Użyj języka zadania. Przeczytaj najpierw procedurę oceny, potem podane listy kontrolne. Przed próbami ustal profil i zakres.
+Oceń typografię, hierarchię, wyrównanie, odstępy, kolor i kontrast. Użyj języka zadania. Przeczytaj procedurę w języku zadania. Otwórz tylko rozdziały potrzebne do wskazanych prób. Przed próbami ustal profil i zakres.
 
-Zastosuj UX-08 do całego widoku, także nawigacji. Zasłoń nadtytuły, powtórzone instrukcje i ozdobniki. Jeśli nie znika nic potrzebnego, zgłoś zbędny element. Porównaj powtarzalne krawędzie i odstępy na sąsiednich ekranach.
+Porównaj krawędzie i odstępy między widokami. Sprawdź UX-08 i właściwe próby od AP-06 do AP-20. Zanim zgłosisz nierówność, sprawdź, czy celowa asymetria prowadzi wzrok w zamierzonej kolejności. Oddziel gust od wykazanej szkody.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)
+[Procedura oceny](../../docs/pl/audit.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Antywzorce](../../docs/pl/antipatterns.md)
 
 Zacznij od widoku w skali szarości, zanim poznasz zamierzoną kolejność. Zapisz rozmiar, grubość, kontrast i położenie. Przywróć kolor. Sprawdź TYPE, VIS, SYS-02 oraz A-1.4.1, A-1.4.3 i A-1.4.11. Oddziel przewidywania eksperta od obserwacji ludzi.
 

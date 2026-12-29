@@ -5,13 +5,13 @@ Start with a task. Say who needs what, where they start and what they should fin
 | ID | Test | Pass when | Evidence |
 |---|---|---|---|
 | UX-01 | Slow a save, then interrupt it. | Pending, failed and saved look different. Only a confirmed write looks final. | Timeline and reopened value. |
-| UX-02 | Ask what each action will change. | Words, units and symbols predict the actual result in the user's terms. | Prediction and result. |
-| UX-03 | Start by mistake. Cancel, go back and undo where offered. | Exit is visible. Earlier work survives. Undo reverses exactly the last promised change. | Before and after values. |
+| UX-02 | Before each action, write down the outcome you expect from its label. | Words, units and symbols predict the actual result in the user's terms. | Prediction and result. |
+| UX-03 | Start by mistake. Cancel, go back and undo where offered. | Exit is visible. When requesting consent, declining is as clear as agreeing. Earlier work survives. Undo reverses exactly the last promised change. | Before and after values. |
 | UX-04 | Repeat the same action elsewhere. | Its name, icon, key and effect match across views and follow the device convention. | Two action paths. |
 | UX-05 | Try a double tap and a costly mistake. | One intent creates one result. Show the scope and allow review, reversal or confirmation before irreversible loss. | Count and warning text. |
 | UX-06 | Return midway through a task. | Prior choices, available options and constraints are visible where needed. No memorised code is needed to continue. | Return screen. |
 | UX-07 | Do it once, then ten times. | The route can be found by normal scrolling on the first visit. Record scrolling separately. Frequent work can reuse choices or shortcuts without bypassing safeguards. | Action counts on both routes. |
-| UX-08 | Hide each secondary label, icon and block in turn. | Keep what changes a decision, action or understanding. Remove labels above a heading that merely repeat it, empty counters and decorative dividers that imply false groups. Keep cost and risk visible. | What is lost when hidden. |
+| UX-08 | Hide each secondary label, icon and block in turn. | Keep cues whose removal weakens meaning, mood or orientation. Repeated labels, counters and dividers do not compete with the task or imply false groups. Keep cost and risk visible. Use AP-06 for disputed repetition. | What is lost when hidden. |
 | UX-09 | Enter bad data and retry after a network failure. | The message identifies the problem, preserves safe input and gives a working next step. Retry creates no duplicate. | Error, corrected input and count. |
 | UX-10 | Get stuck on an unfamiliar choice. | A nearby explanation or example answers the question. Returning from help keeps the draft. | Question, help route and draft. |
 

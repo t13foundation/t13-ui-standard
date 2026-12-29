@@ -7,9 +7,11 @@ description: "Evaluate web (WCAG 2.2 A/AA) and native accessibility through comp
 
 ## EN
 
-Evaluate web (WCAG 2.2 A/AA) and native accessibility through complete tasks. Use the task language. Read the review procedure first, then the linked checklists. Confirm the local profile and scope before testing.
+Evaluate web (WCAG 2.2 A/AA) and native accessibility through complete tasks. Use the task language. Read the procedure in the task language. Open only chapters needed for the checks below. Confirm the local profile and scope before testing.
 
-[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
+For relevant AP-09, AP-13, AP-15 and AP-18 to AP-20 cases verify non-colour cues, speech, contrast and motion controls. A creative rationale cannot waive the applicable accessibility criteria.
+
+[Review procedure](../../docs/en/audit.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md) · [Anti-patterns](../../docs/en/antipatterns.md)
 
 Include TYPE-02, VIS-04 and LAY-05. For a native surface follow NAT and adapt the A- rows. Check handoffs in mixed flows.
 
@@ -21,9 +23,11 @@ For a web measurement, evaluate the [optional function](../../tools/measure.js) 
 
 ## PL
 
-Oceń dostępność stron (WCAG 2.2 A/AA) i aplikacji natywnych w pełnych zadaniach. Użyj języka zadania. Przeczytaj najpierw procedurę oceny, potem podane listy kontrolne. Przed próbami ustal profil i zakres.
+Oceń dostępność stron (WCAG 2.2 A/AA) i aplikacji natywnych w pełnych zadaniach. Użyj języka zadania. Przeczytaj procedurę w języku zadania. Otwórz tylko rozdziały potrzebne do wskazanych prób. Przed próbami ustal profil i zakres.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)
+W odpowiednich próbach AP-09, AP-13, AP-15 i AP-18 do AP-20 sprawdź oznaczenia poza kolorem, odczyt, kontrast i sterowanie ruchem. Uzasadnienie artystyczne nie zwalnia z wymagań dostępności.
+
+[Procedura oceny](../../docs/pl/audit.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md) · [Antywzorce](../../docs/pl/antipatterns.md)
 
 Uwzględnij TYPE-02, VIS-04 i LAY-05. W widokach natywnych zastosuj NAT i dostosuj wiersze A-. W zadaniach mieszanych sprawdź przejścia.
 

@@ -7,9 +7,11 @@ description: "Check token use, component reuse and changes across views. Sprawd�
 
 ## EN
 
-Check token use, component reuse and changes across views. Use the task language. Read the review procedure first, then the linked checklists. Confirm the local profile and scope before testing.
+Check token use, component reuse and changes across views. Use the task language. Read the procedure in the task language. Open only chapters needed for the checks below. Confirm the local profile and scope before testing.
 
-[Review procedure](../../docs/en/audit.md) · [Rationale](../../docs/en/why.md) · [Field guide](../../docs/en/guide.md) · [Principles](../../docs/en/principles.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Accessibility](../../docs/en/accessibility.md) · [Platforms](../../docs/en/platforms.md)
+For AP-08 to AP-12 and AP-16 to AP-18 trace repeated treatments to the product role. An intentional local variant is valid within its documented scope. A shared token alone cannot prove usability.
+
+[Review procedure](../../docs/en/audit.md) · [Foundations](../../docs/en/foundations.md) · [Components](../../docs/en/components.md) · [Patterns](../../docs/en/patterns.md) · [Anti-patterns](../../docs/en/antipatterns.md)
 
 Record the adopted values and permitted differences before running SYS-01 through SYS-04. Compare output to the local system and report accessibility failures independently.
 
@@ -21,9 +23,11 @@ For a web measurement, evaluate the [optional function](../../tools/measure.js) 
 
 ## PL
 
-Sprawdź tokeny, użycie komponentów i wpływ zmian na widoki. Użyj języka zadania. Przeczytaj najpierw procedurę oceny, potem podane listy kontrolne. Przed próbami ustal profil i zakres.
+Sprawdź tokeny, użycie komponentów i wpływ zmian na widoki. Użyj języka zadania. Przeczytaj procedurę w języku zadania. Otwórz tylko rozdziały potrzebne do wskazanych prób. Przed próbami ustal profil i zakres.
 
-[Procedura oceny](../../docs/pl/audit.md) · [Uzasadnienie](../../docs/pl/why.md) · [Instrukcja](../../docs/pl/guide.md) · [Zasady](../../docs/pl/principles.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Dostępność](../../docs/pl/accessibility.md) · [Platformy](../../docs/pl/platforms.md)
+Dla AP-08 do AP-12 i AP-16 do AP-18 powiąż powtarzalne rozwiązania z rolą w produkcie. Uznaj świadomy wariant lokalny w jego ustalonym zakresie. Sam wspólny token nie dowodzi użyteczności.
+
+[Procedura oceny](../../docs/pl/audit.md) · [Podstawy](../../docs/pl/foundations.md) · [Komponenty](../../docs/pl/components.md) · [Wzorce](../../docs/pl/patterns.md) · [Antywzorce](../../docs/pl/antipatterns.md)
 
 Przed próbami od SYS-01 do SYS-04 zapisz przyjęte wartości i dozwolone różnice. Porównaj wynik z systemem produktu i oddzielnie zgłoś problemy z dostępnością.
 
